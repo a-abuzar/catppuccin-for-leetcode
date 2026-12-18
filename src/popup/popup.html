@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" data-ctp-flavor="mocha" data-ctp-accent="mauve">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catppuccin for LeetCode</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+              <rect x="2" y="2" width="28" height="28" rx="8" fill="var(--p-surface0)" />
+              <path
+                d="M12.5 11.2L8 16l4.5 4.8"
+                stroke="var(--p-accent)"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M19.5 11.2L24 16l-4.5 4.8"
+                stroke="var(--p-teal)"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="16" cy="16" r="2.2" fill="var(--p-peach)" />
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <div class="brand-title-row">
+              <h1 class="brand-title">Catppuccin</h1>
+              <span class="brand-badge">LeetCode</span>
+            </div>
+            <p id="status-subtitle" class="brand-subtitle">Mocha · Mauve active</p>
+          </div>
+        </div>
+
+        <button
+          id="toggle-enabled"
+          type="button"
+          role="switch"
+          aria-checked="true"
+          aria-label="Toggle Catppuccin theme"
+          class="power-switch"
+        >
+          <span class="power-thumb"></span>
+        </button>
+      </header>
+
+      <!-- Live LeetCode Workspace Preview Card -->
+      <section class="preview-card" aria-label="Live theme preview">
+        <div class="preview-bar">
+          <div class="preview-problem">
+            <span class="preview-dot" aria-hidden="true"></span>
+            <span class="preview-title">1. Two Sum</span>
+            <span id="preview-difficulty" class="preview-diff">Easy</span>
+          </div>
+          <div class="preview-actions">
+            <span class="preview-run">Run</span>
+            <span class="preview-submit">Submit</span>
+          </div>
+        </div>
+        <pre
+          class="preview-code"
+          aria-hidden="true"
+        ><code><span class="tok-cm"># Optimal O(n) hash map pass</span>
+<span class="tok-kw">def</span> <span class="tok-fn">twoSum</span>(<span class="tok-param">nums</span>: <span class="tok-ty">list</span>[<span class="tok-ty">int</span>], <span class="tok-param">target</span>: <span class="tok-ty">int</span>):
+    <span class="tok-var">seen</span> = {}
+    <span class="tok-kw">for</span> <span class="tok-var">i</span>, <span class="tok-var">x</span> <span class="tok-kw">in</span> <span class="tok-fn">enumerate</span>(<span class="tok-param">nums</span>):
+        <span class="tok-kw">if</span> (<span class="tok-var">need</span> := <span class="tok-param">target</span> <span class="tok-op">-</span> <span class="tok-var">x</span>) <span class="tok-kw">in</span> <span class="tok-var">seen</span>:
+            <span class="tok-kw">return</span> [<span class="tok-var">seen</span>[<span class="tok-var">need</span>], <span class="tok-var">i</span>]
+        <span class="tok-var">seen</span>[<span class="tok-var">x</span>] = <span class="tok-var">i</span>  <span class="tok-str">"ok"</span> <span class="tok-num">0</span></code></pre>
+      </section>
+
+      <!-- Flavor Grid -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-label">Flavor</span>
+          <span id="flavor-mode-hint" class="section-meta">Manual</span>
+        </div>
+        <div
+          id="flavor-grid"
+          class="flavor-grid"
+          role="radiogroup"
+          aria-label="Catppuccin flavor"
+        ></div>
+      </section>
+
+      <!-- 14 Accent Swatches -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-label">Accent</span>
+          <span id="accent-name" class="section-meta">Mauve</span>
+        </div>
+        <div id="accent-grid" class="accent-grid" role="radiogroup" aria-label="Accent color"></div>
+      </section>
+
+      <!-- Auto Switch & Fine Tuning -->
+      <section class="section options-card">
+        <div class="option-row">
+          <div class="option-copy">
+            <span class="option-title">Auto Light / Dark</span>
+            <span class="option-desc">Follow LeetCode or OS color scheme</span>
+          </div>
+          <button
+            id="toggle-auto"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            aria-label="Auto switch flavor between light and dark"
+            class="mini-switch"
+          >
+            <span class="mini-thumb"></span>
+          </button>
+        </div>
+
+        <div id="auto-pair-row" class="auto-pair" hidden>
+          <label class="select-field">
+            <span>Light</span>
+            <select id="select-light-flavor" aria-label="Light mode flavor"></select>
+          </label>
+          <label class="select-field">
+            <span>Dark</span>
+            <select id="select-dark-flavor" aria-label="Dark mode flavor"></select>
+          </label>
+        </div>
+
+        <div class="option-divider"></div>
+
+        <div class="option-row">
+          <div class="option-copy">
+            <span class="option-title">Monaco Editor Theme</span>
+            <span class="option-desc">Catppuccin syntax &amp; cursor tokens</span>
+          </div>
+          <button
+            id="toggle-monaco"
+            type="button"
+            role="switch"
+            aria-checked="true"
+            aria-label="Theme Monaco code editor"
+            class="mini-switch"
+          >
+            <span class="mini-thumb"></span>
+          </button>
+        </div>
+
+        <div class="option-row">
+          <div class="option-copy">
+            <span class="option-title">Difficulty Badges</span>
+            <span class="option-desc">Teal · Yellow · Red semantic pills</span>
+          </div>
+          <button
+            id="toggle-difficulty"
+            type="button"
+            role="switch"
+            aria-checked="true"
+            aria-label="Use Catppuccin difficulty badge colors"
+            class="mini-switch"
+          >
+            <span class="mini-thumb"></span>
+          </button>
+        </div>
+
+        <div class="option-row">
+          <div class="option-copy">
+            <span class="option-title">Custom Scrollbars</span>
+            <span class="option-desc">Blend editor &amp; page scrollbars</span>
+          </div>
+          <button
+            id="toggle-scrollbars"
+            type="button"
+            role="switch"
+            aria-checked="true"
+            aria-label="Use Catppuccin custom scrollbars"
+            class="mini-switch"
+          >
+            <span class="mini-thumb"></span>
+          </button>
+        </div>
+
+        <div class="option-row">
+          <div class="option-copy">
+            <span class="option-title">Accent Brand Tint</span>
+            <span class="option-desc">Replace LeetCode orange highlights</span>
+          </div>
+          <button
+            id="toggle-brand"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            aria-label="Tint LeetCode brand highlights with active accent"
+            class="mini-switch"
+          >
+            <span class="mini-thumb"></span>
+          </button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="shortcuts" title="Keyboard shortcuts">
+          <kbd>Alt+Shift+C</kbd><span>Toggle</span>
+          <span class="sep">·</span>
+          <kbd>Alt+Shift+F</kbd><span>Cycle</span>
+        </div>
+        <button id="btn-reset" type="button" class="reset-btn">Reset</button>
+      </footer>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
