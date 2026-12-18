@@ -1,0 +1,49 @@
+{
+  "name": "catppuccin-for-leetcode",
+  "version": "1.0.0",
+  "description": "Soothing pastel Catppuccin theme browser extension for LeetCode with Latte, Frappe, Macchiato, and Mocha flavors, 14 accent colors, and native Monaco editor integration.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "catppuccin",
+    "leetcode",
+    "chrome-extension",
+    "firefox-addon",
+    "theme",
+    "monaco-editor",
+    "manifest-v3"
+  ],
+  "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
+    "build": "node scripts/build.mjs",
+    "build:chrome": "node scripts/build.mjs --target=chrome",
+    "build:firefox": "node scripts/build.mjs --target=firefox",
+    "package": "node scripts/package.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "verify": "npm run typecheck && npm run lint && npm run format:check && npm run package && npm test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "jsdom": "^29.1.1",
+    "jszip": "^3.10.2",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}
