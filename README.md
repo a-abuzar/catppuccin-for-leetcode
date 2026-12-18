@@ -8,6 +8,7 @@
 
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-cba6f7?style=flat-square&logo=googlechrome&logoColor=11111b)](src/manifest.base.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-89b4fa?style=flat-square&logo=typescript&logoColor=11111b)](tsconfig.json)
+[![CI](https://github.com/a-abuzar/catppuccin-for-leetcode/actions/workflows/ci.yml/badge.svg)](https://github.com/a-abuzar/catppuccin-for-leetcode/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-a6e3a1?style=flat-square)](LICENSE)
 
 </div>
@@ -49,9 +50,9 @@
 
 ### Option 1: Install from Packaged Deliverable (`.zip`)
 
-1. Build or obtain the packaged archive:
-   - **Chrome / Edge / Brave / Arc**: `release/catppuccin-for-leetcode-v1.0.0-chrome.zip` (extract to a folder, or upload directly to Chrome Web Store).
-   - **Firefox (128+)**: `release/catppuccin-for-leetcode-v1.0.0-firefox.zip` (load via `about:debugging` -> **This Firefox** -> **Load Temporary Add-on**, or submit to AMO).
+1. Download the latest release archive from [GitHub Releases](https://github.com/a-abuzar/catppuccin-for-leetcode/releases) (or run `npm run package` locally):
+   - **Chrome / Edge / Brave / Arc**: `catppuccin-for-leetcode-v1.0.0-chrome.zip` (extract to a folder, then load via `chrome://extensions` → **Load unpacked**).
+   - **Firefox (128+)**: `catppuccin-for-leetcode-v1.0.0-firefox.zip` (load via `about:debugging` → **This Firefox** → **Load Temporary Add-on**, or submit to AMO).
 
 ### Option 2: Load Unpacked for Local Use (Chrome / Chromium)
 

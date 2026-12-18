@@ -4,6 +4,14 @@
   "description": "Soothing pastel Catppuccin theme browser extension for LeetCode with Latte, Frappe, Macchiato, and Mocha flavors, 14 accent colors, and native Monaco editor integration.",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://github.com/a-abuzar/catppuccin-for-leetcode#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/a-abuzar/catppuccin-for-leetcode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/a-abuzar/catppuccin-for-leetcode/issues"
+  },
   "keywords": [
     "catppuccin",
     "leetcode",
