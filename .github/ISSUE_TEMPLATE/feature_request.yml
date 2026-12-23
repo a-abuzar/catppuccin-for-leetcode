@@ -1,0 +1,12 @@
+name: Feature Request
+description: Suggest an enhancement, shortcut, or additional LeetCode page coverage
+title: '[Feature]: '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What would you like added or improved?
+      description: Describe the use case and expected behavior clearly.
+    validations:
+      required: true

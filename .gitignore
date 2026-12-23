@@ -7,6 +7,9 @@ release/
 coverage/
 *.tsbuildinfo
 
+# Local notes & private research exchanges
+llm_exchanges/
+
 # Logs & OS Files
 *.log
 npm-debug.log*

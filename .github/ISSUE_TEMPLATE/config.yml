@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation & FAQ
+    url: https://a-abuzar.github.io/catppuccin-for-leetcode/
+    about: Check installation steps, comparison vs Stylus, and troubleshooting tips.

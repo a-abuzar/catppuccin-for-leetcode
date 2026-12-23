@@ -1,0 +1,47 @@
+name: Bug Report
+description: Report a broken selector, LeetCode UI layout issue, or Monaco Editor problem
+title: '[Bug]: '
+labels: ['bug']
+body:
+  - type: input
+    id: browser
+    attributes:
+      label: Browser & OS
+      description: e.g., Chrome 131 on Windows 11, Firefox 132 on macOS
+      placeholder: Chrome 131 on Windows 11
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Extension Version
+      placeholder: v1.0.1
+    validations:
+      required: true
+  - type: dropdown
+    id: flavor
+    attributes:
+      label: Active Catppuccin Flavor
+      options:
+        - Mocha
+        - Macchiato
+        - Frappe
+        - Latte
+        - Auto Light/Dark
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: LeetCode Page URL
+      description: Which page did the visual issue occur on?
+      placeholder: https://leetcode.com/problems/two-sum/description/
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the Issue & Steps to Reproduce
+      description: Screenshots are especially helpful if LeetCode updated a CSS class or component!
+    validations:
+      required: true
