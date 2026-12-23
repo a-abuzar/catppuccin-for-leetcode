@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 460" width="820" height="460" role="img" aria-label="Catppuccin for LeetCode theme showcase displaying Latte, Frappe, Macchiato, and Mocha flavors">
+  <rect width="820" height="460" rx="18" fill="#181825" />
+  <g>
+    <rect x="24" y="24" width="376" height="196" rx="14" fill="#eff1f5" stroke="#bcc0cc" stroke-width="1.5" />
+    <rect x="25" y="25" width="374" height="32" rx="13" fill="#e6e9ef" />
+    <rect x="25" y="44" width="374" height="14" fill="#e6e9ef" />
+    <text x="42" y="46" fill="#4c4f69" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700">Latte</text>
+    <rect x="338" y="33" width="46" height="17" rx="8.5" fill="#ccd0da" />
+    <text x="361" y="45" text-anchor="middle" fill="#5c5f77" font-family="'Segoe UI', system-ui, sans-serif" font-size="9.5" font-weight="700">LIGHT</text>
+    <circle cx="46" cy="72" r="6" fill="#8839ef" />
+    <circle cx="66" cy="72" r="6" fill="#1e66f5" />
+    <circle cx="86" cy="72" r="6" fill="#179299" />
+    <circle cx="106" cy="72" r="6" fill="#40a02b" />
+    <circle cx="126" cy="72" r="6" fill="#df8e1d" />
+    <circle cx="146" cy="72" r="6" fill="#fe640b" />
+    <circle cx="166" cy="72" r="6" fill="#d20f39" />
+    <rect x="40" y="88" width="344" height="116" rx="8" fill="#dce0e8" stroke="#ccd0da" stroke-width="1" />
+    <text x="52" y="112" fill="#7c7f93" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-style="italic">// 1. Two Sum (Latte)</text>
+    <text x="52" y="133" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">
+      <tspan fill="#8839ef">def </tspan><tspan fill="#1e66f5">twoSum</tspan><tspan fill="#7c7f93">(</tspan><tspan fill="#e64553">nums</tspan><tspan fill="#7c7f93">, </tspan><tspan fill="#e64553">target</tspan><tspan fill="#7c7f93">):</tspan>
+    </text>
+    <text x="52" y="154" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">
+      <tspan fill="#4c4f69">  seen </tspan><tspan fill="#04a5e5">= </tspan><tspan fill="#7c7f93">{}</tspan>
+    </text>
+    <text x="52" y="175" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">
+      <tspan fill="#8839ef">  for </tspan><tspan fill="#4c4f69">i, x </tspan><tspan fill="#8839ef">in </tspan><tspan fill="#1e66f5">enumerate</tspan><tspan fill="#7c7f93">(</tspan><tspan fill="#e64553">nums</tspan><tspan fill="#7c7f93">):</tspan>
+    </text>
+    <text x="52" y="196" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">
+      <tspan fill="#8839ef">    return </tspan><tspan fill="#7c7f93">[</tspan><tspan fill="#fe640b">0</tspan><tspan fill="#7c7f93">, </tspan><tspan fill="#40a02b">"ok"</tspan><tspan fill="#7c7f93">]</tspan>
+    </text>
+  </g>
+  <g>
+    <rect x="420" y="24" width="376" height="196" rx="14" fill="#303446" stroke="#51576d" stroke-width="1.5" />
+    <rect x="421" y="25" width="374" height="32" rx="13" fill="#292c3c" />
+    <rect x="421" y="44" width="374" height="14" fill="#292c3c" />
+    <text x="438" y="46" fill="#c6d0f5" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700">Frappé</text>
+    <rect x="734" y="33" width="46" height="17" rx="8.5" fill="#414559" />
+    <text x="757" y="45" text-anchor="middle" fill="#b5bfe2" font-family="'Segoe UI', system-ui, sans-serif" font-size="9.5" font-weight="700">DARK</text>
+    <circle cx="442" cy="72" r="6" fill="#ca9ee6" />
+    <circle cx="462" cy="72" r="6" fill="#8caaee" />
+    <circle cx="482" cy="72" r="6" fill="#81c8be" />
+    <circle cx="502" cy="72" r="6" fill="#a6d189" />
+    <circle cx="522" cy="72" r="6" fill="#e5c890" />
+    <circle cx="542" cy="72" r="6" fill="#ef9f76" />
+    <circle cx="562" cy="72" r="6" fill="#e78284" />
+    <rect x="436" y="88" width="344" height="116" rx="8" fill="#232634" stroke="#414559" stroke-width="1" />
+    <text x="448" y="112" fill="#949cbb" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-style="italic">// 1. Two Sum (Frappé)</text>
+    <text x="448" y="133" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">
+      <tspan fill="#ca9ee6">def </tspan><tspan fill="#8caaee">twoSum</tspan><tspan fill="#949cbb">(</tspan><tspan fill="#ea999c">nums</tspan><tspan fill="#949cbb">, </tspan><tspan fill="#ea999c">target</tspan><tspan fill="#949cbb">):</tspan>
+    </text>
+    <text x="448" y="154" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">
+      <tspan fill="#c6d0f5">  seen </tspan><tspan fill="#99d1db">= </tspan><tspan fill="#949cbb">{}</tspan>
+    </text>
+    <text x="448" y="175" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">
+      <tspan fill="#ca9ee6">  for </tspan><tspan fill="#c6d0f5">i, x </tspan><tspan fill="#ca9ee6">in </tspan><tspan fill="#8caaee">enumerate</tspan><tspan fill="#949cbb">(</tspan><tspan fill="#ea999c">nums</tspan><tspan fill="#949cbb">):</tspan>
+    </text>
+    <text x="448" y="196" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">
+      <tspan fill="#ca9ee6">    return </tspan><tspan fill="#949cbb">[</tspan><tspan fill="#ef9f76">0</tspan><tspan fill="#949cbb">, </tspan><tspan fill="#a6d189">"ok"</tspan><tspan fill="#949cbb">]</tspan>
+    </text>
+  </g>
+  <g>
+    <rect x="24" y="240" width="376" height="196" rx="14" fill="#24273a" stroke="#494d64" stroke-width="1.5" />
+    <rect x="25" y="241" width="374" height="32" rx="13" fill="#1e2030" />
+    <rect x="25" y="260" width="374" height="14" fill="#1e2030" />
+    <text x="42" y="262" fill="#cad3f5" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700">Macchiato</text>
+    <rect x="338" y="249" width="46" height="17" rx="8.5" fill="#363a4f" />
+    <text x="361" y="261" text-anchor="middle" fill="#b8c0e0" font-family="'Segoe UI', system-ui, sans-serif" font-size="9.5" font-weight="700">DARK</text>
+    <circle cx="46" cy="288" r="6" fill="#c6a0f6" />
+    <circle cx="66" cy="288" r="6" fill="#8aadf4" />
+    <circle cx="86" cy="288" r="6" fill="#8bd5ca" />
+    <circle cx="106" cy="288" r="6" fill="#a6da95" />
+    <circle cx="126" cy="288" r="6" fill="#eed49f" />
+    <circle cx="146" cy="288" r="6" fill="#f5a97f" />
+    <circle cx="166" cy="288" r="6" fill="#ed8796" />
+    <rect x="40" y="304" width="344" height="116" rx="8" fill="#181926" stroke="#363a4f" stroke-width="1" />
+    <text x="52" y="328" fill="#939ab7" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-style="italic">// 1. Two Sum (Macchiato)</text>
+    <text x="52" y="349" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">
+      <tspan fill="#c6a0f6">def </tspan><tspan fill="#8aadf4">twoSum</tspan><tspan fill="#939ab7">(</tspan><tspan fill="#ee99a0">nums</tspan><tspan fill="#939ab7">, </tspan><tspan fill="#ee99a0">target</tspan><tspan fill="#939ab7">):</tspan>
+    </text>
+    <text x="52" y="370" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">
+      <tspan fill="#cad3f5">  seen </tspan><tspan fill="#91d7e3">= </tspan><tspan fill="#939ab7">{}</tspan>
+    </text>
+    <text x="52" y="391" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">
+      <tspan fill="#c6a0f6">  for </tspan><tspan fill="#cad3f5">i, x </tspan><tspan fill="#c6a0f6">in </tspan><tspan fill="#8aadf4">enumerate</tspan><tspan fill="#939ab7">(</tspan><tspan fill="#ee99a0">nums</tspan><tspan fill="#939ab7">):</tspan>
+    </text>
+    <text x="52" y="412" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">
+      <tspan fill="#c6a0f6">    return </tspan><tspan fill="#939ab7">[</tspan><tspan fill="#f5a97f">0</tspan><tspan fill="#939ab7">, </tspan><tspan fill="#a6da95">"ok"</tspan><tspan fill="#939ab7">]</tspan>
+    </text>
+  </g>
+  <g>
+    <rect x="420" y="240" width="376" height="196" rx="14" fill="#1e1e2e" stroke="#45475a" stroke-width="1.5" />
+    <rect x="421" y="241" width="374" height="32" rx="13" fill="#181825" />
+    <rect x="421" y="260" width="374" height="14" fill="#181825" />
+    <text x="438" y="262" fill="#cdd6f4" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700">Mocha</text>
+    <rect x="734" y="249" width="46" height="17" rx="8.5" fill="#313244" />
+    <text x="757" y="261" text-anchor="middle" fill="#bac2de" font-family="'Segoe UI', system-ui, sans-serif" font-size="9.5" font-weight="700">DARK</text>
+    <circle cx="442" cy="288" r="6" fill="#cba6f7" />
+    <circle cx="462" cy="288" r="6" fill="#89b4fa" />
+    <circle cx="482" cy="288" r="6" fill="#94e2d5" />
+    <circle cx="502" cy="288" r="6" fill="#a6e3a1" />
+    <circle cx="522" cy="288" r="6" fill="#f9e2af" />
+    <circle cx="542" cy="288" r="6" fill="#fab387" />
+    <circle cx="562" cy="288" r="6" fill="#f38ba8" />
+    <rect x="436" y="304" width="344" height="116" rx="8" fill="#11111b" stroke="#313244" stroke-width="1" />
+    <text x="448" y="328" fill="#9399b2" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-style="italic">// 1. Two Sum (Mocha)</text>
+    <text x="448" y="349" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">
+      <tspan fill="#cba6f7">def </tspan><tspan fill="#89b4fa">twoSum</tspan><tspan fill="#9399b2">(</tspan><tspan fill="#eba0ac">nums</tspan><tspan fill="#9399b2">, </tspan><tspan fill="#eba0ac">target</tspan><tspan fill="#9399b2">):</tspan>
+    </text>
+    <text x="448" y="370" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">
+      <tspan fill="#cdd6f4">  seen </tspan><tspan fill="#89dceb">= </tspan><tspan fill="#9399b2">{}</tspan>
+    </text>
+    <text x="448" y="391" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">
+      <tspan fill="#cba6f7">  for </tspan><tspan fill="#cdd6f4">i, x </tspan><tspan fill="#cba6f7">in </tspan><tspan fill="#89b4fa">enumerate</tspan><tspan fill="#9399b2">(</tspan><tspan fill="#eba0ac">nums</tspan><tspan fill="#9399b2">):</tspan>
+    </text>
+    <text x="448" y="412" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">
+      <tspan fill="#cba6f7">    return </tspan><tspan fill="#9399b2">[</tspan><tspan fill="#fab387">0</tspan><tspan fill="#9399b2">, </tspan><tspan fill="#a6e3a1">"ok"</tspan><tspan fill="#9399b2">]</tspan>
+    </text>
+  </g>
+</svg>
