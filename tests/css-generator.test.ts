@@ -38,4 +38,8 @@ describe('CSS theme generator', () => {
     expect(css).toContain('.monaco-editor.vs-dark .mtk1');
     expect(css).toContain('::-webkit-scrollbar-thumb');
   });
+
+  it('does not override global :focus-visible outline-color so Tailwind outline-none stays transparent', () => {
+    expect(css).not.toMatch(/:focus-visible\s*\{[^}]*outline-color/);
+  });
 });

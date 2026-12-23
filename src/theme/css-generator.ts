@@ -105,7 +105,7 @@ function buildFlavorVariables(flavor: CatppuccinFlavor): string {
   lines.push(`  --sd-border: ${hexToHslaComma(c.surface2, 0.45)};`);
   lines.push(`  --sd-input: ${hexToHslaComma(c.surface1, 0.75)};`);
   lines.push(`  --sd-separator-nonopaque: ${hexToHslaComma(c.surface2, 0.5)};`);
-  lines.push(`  --sd-ring: var(--ctp-accent-hsl);`);
+  lines.push(`  --sd-ring: ${hexToHslTriplet(c.overlay1)};`);
 
   // Legacy/core LeetCode surface & palette layers
   const legacyHexVars: Record<string, string> = {
@@ -276,6 +276,7 @@ html[data-ctp-flavor] body,
 html[data-ctp-flavor] #__next {
   background-color: var(--ctp-mantle) !important;
   color: var(--ctp-text) !important;
+  accent-color: var(--ctp-accent);
 }
 
 html[data-ctp-flavor] ::selection {
@@ -434,13 +435,9 @@ html[data-ctp-flavor] table td {
   border-color: var(--ctp-surface0) !important;
 }
 
-/* Interactive links & focus rings */
+/* Interactive links */
 html[data-ctp-flavor] a:hover {
   color: var(--ctp-accent);
-}
-
-html[data-ctp-flavor] :focus-visible {
-  outline-color: var(--ctp-accent) !important;
 }
 
 /* Monaco CSS variable fallback layer (works alongside MAIN-world monaco.editor.defineTheme) */
