@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-flavor="mocha">
+<html lang="en" data-flavor="mocha" data-accent="mauve">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,6 +14,14 @@
     />
     <link rel="canonical" href="https://a-abuzar.github.io/catppuccin-for-leetcode/" />
     <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -130,20 +138,30 @@
         --surface0: #313244;
         --surface1: #45475a;
         --surface2: #585b70;
+        --overlay0: #6c7086;
         --overlay2: #9399b2;
         --subtext0: #a6adc8;
         --subtext1: #bac2de;
         --text: #cdd6f4;
+        --rosewater: #f5e0dc;
+        --flamingo: #f2cdcd;
+        --pink: #f5c2e7;
         --mauve: #cba6f7;
-        --blue: #89b4fa;
-        --teal: #94e2d5;
-        --green: #a6e3a1;
-        --yellow: #f9e2af;
-        --peach: #fab387;
         --red: #f38ba8;
         --maroon: #eba0ac;
+        --peach: #fab387;
+        --yellow: #f9e2af;
+        --green: #a6e3a1;
+        --teal: #94e2d5;
         --sky: #89dceb;
+        --sapphire: #74c7ec;
+        --blue: #89b4fa;
+        --lavender: #b4befe;
+        --accent: var(--mauve);
         --accent-fg: #11111b;
+        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        --hairline: color-mix(in srgb, var(--surface1) 55%, transparent);
+        --glass: color-mix(in srgb, var(--crust) 76%, transparent);
       }
 
       html[data-flavor='latte'] {
@@ -153,20 +171,28 @@
         --surface0: #ccd0da;
         --surface1: #bcc0cc;
         --surface2: #acb0be;
+        --overlay0: #9ca0b0;
         --overlay2: #7c7f93;
         --subtext0: #6c6f85;
         --subtext1: #5c5f77;
         --text: #4c4f69;
+        --rosewater: #dc8a78;
+        --flamingo: #dd7878;
+        --pink: #ea76cb;
         --mauve: #8839ef;
-        --blue: #1e66f5;
-        --teal: #179299;
-        --green: #40a02b;
-        --yellow: #df8e1d;
-        --peach: #fe640b;
         --red: #d20f39;
         --maroon: #e64553;
+        --peach: #fe640b;
+        --yellow: #df8e1d;
+        --green: #40a02b;
+        --teal: #179299;
         --sky: #04a5e5;
+        --sapphire: #209fb5;
+        --blue: #1e66f5;
+        --lavender: #7287fd;
         --accent-fg: #eff1f5;
+        --hairline: color-mix(in srgb, var(--surface2) 45%, transparent);
+        --glass: color-mix(in srgb, var(--base) 78%, transparent);
       }
 
       html[data-flavor='frappe'] {
@@ -176,19 +202,25 @@
         --surface0: #414559;
         --surface1: #51576d;
         --surface2: #626880;
+        --overlay0: #737994;
         --overlay2: #949cbb;
         --subtext0: #a5adce;
         --subtext1: #b5bfe2;
         --text: #c6d0f5;
+        --rosewater: #f2d5cf;
+        --flamingo: #eebebe;
+        --pink: #f4b8e4;
         --mauve: #ca9ee6;
-        --blue: #8caaee;
-        --teal: #81c8be;
-        --green: #a6d189;
-        --yellow: #e5c890;
-        --peach: #ef9f76;
         --red: #e78284;
         --maroon: #ea999c;
+        --peach: #ef9f76;
+        --yellow: #e5c890;
+        --green: #a6d189;
+        --teal: #81c8be;
         --sky: #99d1db;
+        --sapphire: #85c1dc;
+        --blue: #8caaee;
+        --lavender: #babbf1;
         --accent-fg: #232634;
       }
 
@@ -199,19 +231,25 @@
         --surface0: #363a4f;
         --surface1: #494d64;
         --surface2: #5b6078;
+        --overlay0: #6e738d;
         --overlay2: #939ab7;
         --subtext0: #a5adcb;
         --subtext1: #b8c0e0;
         --text: #cad3f5;
+        --rosewater: #f4dbd6;
+        --flamingo: #f0c6c6;
+        --pink: #f5bde6;
         --mauve: #c6a0f6;
-        --blue: #8aadf4;
-        --teal: #8bd5ca;
-        --green: #a6da95;
-        --yellow: #eed49f;
-        --peach: #f5a97f;
         --red: #ed8796;
         --maroon: #ee99a0;
+        --peach: #f5a97f;
+        --yellow: #eed49f;
+        --green: #a6da95;
+        --teal: #8bd5ca;
         --sky: #91d7e3;
+        --sapphire: #7dc4e4;
+        --blue: #8aadf4;
+        --lavender: #b7bdf8;
         --accent-fg: #181926;
       }
 
@@ -221,23 +259,44 @@
         padding: 0;
       }
 
+      html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+      }
+
       body {
-        background-color: var(--mantle);
+        background-color: var(--crust);
+        background-image:
+          radial-gradient(
+            ellipse 80% 55% at 50% -10%,
+            color-mix(in srgb, var(--accent) 13%, transparent),
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 60% 40% at 85% 15%,
+            color-mix(in srgb, var(--teal) 7%, transparent),
+            transparent 70%
+          );
         color: var(--text);
         font-family:
-          'Segoe UI Variable',
-          'Segoe UI',
+          'Geist',
           -apple-system,
           BlinkMacSystemFont,
+          'SF Pro Display',
+          'SF Pro Text',
+          'Segoe UI',
           sans-serif;
-        line-height: 1.65;
+        font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+        line-height: 1.6;
         transition:
-          background-color 180ms ease,
-          color 180ms ease;
+          background-color 220ms var(--ease-out),
+          color 220ms var(--ease-out);
       }
 
       a {
-        color: var(--blue);
+        color: var(--accent);
         text-decoration: none;
       }
 
@@ -245,532 +304,1693 @@
         text-decoration: underline;
       }
 
+      button {
+        font-family: inherit;
+      }
+
+      code,
+      pre,
+      kbd {
+        font-family: 'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      }
+
       .container {
-        max-width: 980px;
+        width: 100%;
+        max-width: 1120px;
         margin: 0 auto;
         padding: 0 24px;
       }
 
-      header {
-        border-bottom: 1px solid var(--surface0);
-        background-color: var(--crust);
+      html,
+      body {
+        overflow-x: clip;
       }
 
-      .nav {
+      /* Sticky Apple-style translucent header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background-color: var(--glass);
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        border-bottom: 1px solid var(--hairline);
+        transition: background-color 220ms var(--ease-out);
+      }
+
+      .nav-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
+        height: 52px;
         gap: 16px;
-        padding: 16px 0;
-        flex-wrap: wrap;
       }
 
       .brand {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 12px;
-        font-weight: 700;
-        font-size: 1.05rem;
+        gap: 10px;
         color: var(--text);
+        font-weight: 600;
+        font-size: 0.94rem;
+        letter-spacing: -0.015em;
+      }
+
+      .brand:hover {
+        text-decoration: none;
       }
 
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 18px;
-        font-size: 0.92rem;
+        gap: 24px;
+        font-size: 0.85rem;
+        font-weight: 500;
       }
 
       .nav-links a {
         color: var(--subtext1);
+        transition: color 150ms ease;
       }
 
       .nav-links a:hover {
-        color: var(--mauve);
+        color: var(--text);
         text-decoration: none;
       }
 
-      .hero {
-        padding: 56px 0 40px;
-        display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 36px;
+      .nav-cta {
+        display: inline-flex;
         align-items: center;
+        gap: 6px;
+        padding: 5px 13px;
+        border-radius: 9999px;
+        background-color: var(--accent);
+        color: var(--accent-fg);
+        font-size: 0.8rem;
+        font-weight: 600;
+        transition:
+          transform 150ms var(--ease-out),
+          opacity 150ms ease;
       }
 
-      @media (max-width: 820px) {
-        .hero {
-          grid-template-columns: 1fr;
+      .nav-cta:hover {
+        text-decoration: none;
+        opacity: 0.92;
+      }
+
+      .nav-cta:active,
+      .btn:active,
+      .seg-btn:active,
+      .accent-dot:active,
+      .pill-toggle:active {
+        transform: scale(0.97);
+      }
+
+      @media (max-width: 720px) {
+        .nav-links {
+          display: none;
         }
       }
 
-      .eyebrow {
-        display: inline-block;
-        padding: 4px 12px;
-        border-radius: 9999px;
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        background-color: color-mix(in srgb, var(--mauve) 16%, transparent);
-        color: var(--mauve);
-        border: 1px solid color-mix(in srgb, var(--mauve) 38%, transparent);
-        margin-bottom: 14px;
+      /* Centered Editorial Hero */
+      .hero {
+        padding: clamp(56px, 8vw, 92px) 0 36px;
+        text-align: center;
       }
 
-      h1 {
-        font-size: clamp(2rem, 4vw, 2.85rem);
-        line-height: 1.12;
-        letter-spacing: -0.025em;
+      .hero-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--subtext0);
+        letter-spacing: 0.01em;
         margin-bottom: 16px;
       }
 
-      .lead {
-        font-size: 1.05rem;
-        color: var(--subtext1);
-        margin-bottom: 24px;
+      .kicker-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 9999px;
+        background-color: var(--accent);
       }
 
-      .cta-row {
+      .hero h1 {
+        max-width: 820px;
+        margin: 0 auto 18px;
+        font-size: clamp(2.4rem, 5.5vw, 4.15rem);
+        font-weight: 600;
+        line-height: 1.04;
+        letter-spacing: -0.042em;
+        color: var(--text);
+      }
+
+      .hero h1 .hero-highlight {
+        color: var(--accent);
+        transition: color 220ms var(--ease-out);
+      }
+
+      .hero-sub {
+        max-width: 620px;
+        margin: 0 auto 28px;
+        font-size: clamp(1rem, 1.5vw, 1.18rem);
+        line-height: 1.55;
+        color: var(--subtext1);
+        font-weight: 400;
+      }
+
+      .hero-actions {
         display: flex;
+        align-items: center;
+        justify-content: center;
         flex-wrap: wrap;
-        gap: 12px;
-        margin-bottom: 20px;
+        gap: 14px;
+        margin-bottom: 14px;
       }
 
       .btn {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 8px;
-        padding: 10px 18px;
-        border-radius: 9px;
-        font-weight: 600;
+        padding: 11px 22px;
+        border-radius: 9999px;
         font-size: 0.94rem;
-        border: 1px solid var(--surface1);
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        cursor: pointer;
+        border: 1px solid transparent;
         transition:
-          transform 120ms ease,
-          background-color 140ms ease;
-      }
-
-      .btn:hover {
-        text-decoration: none;
-        transform: translateY(-1px);
+          transform 160ms var(--ease-out),
+          background-color 180ms ease,
+          border-color 180ms ease,
+          opacity 160ms ease;
       }
 
       .btn-primary {
-        background-color: var(--mauve);
+        background-color: var(--accent);
         color: var(--accent-fg);
-        border-color: var(--mauve);
       }
 
-      .btn-secondary {
-        background-color: var(--base);
+      .btn-primary:hover {
+        text-decoration: none;
+        opacity: 0.92;
+      }
+
+      .btn-ghost {
+        background-color: color-mix(in srgb, var(--base) 75%, transparent);
         color: var(--text);
+        border-color: var(--hairline);
       }
 
-      .flavor-bar {
+      .btn-ghost:hover {
+        text-decoration: none;
+        background-color: var(--surface0);
+      }
+
+      .hero-meta {
+        font-size: 0.82rem;
+        color: var(--subtext0);
+      }
+
+      /* Front-and-center Interactive Try-It-Out Stage */
+      .playground-section {
+        padding: 18px 0 72px;
+      }
+
+      .playground-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px 14px;
+        padding: 10px 16px;
+        margin-bottom: 16px;
+        border-radius: 16px;
+        background-color: color-mix(in srgb, var(--mantle) 86%, transparent);
+        backdrop-filter: blur(16px);
+        border: 1px solid var(--hairline);
+        box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent);
+        min-width: 0;
+      }
+
+      .control-group {
         display: flex;
         align-items: center;
         gap: 8px;
         flex-wrap: wrap;
-        font-size: 0.85rem;
-        color: var(--subtext0);
+        max-width: 100%;
+        min-width: 0;
       }
 
-      .flavor-pill {
-        padding: 4px 11px;
+      .control-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--subtext0);
+        white-space: nowrap;
+      }
+
+      /* Apple-style Segmented Control */
+      .segmented {
+        position: relative;
+        display: inline-grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        padding: 3px;
         border-radius: 9999px;
-        border: 1px solid var(--surface1);
-        background-color: var(--base);
+        background-color: var(--crust);
+        border: 1px solid var(--hairline);
+      }
+
+      .seg-indicator {
+        position: absolute;
+        top: 3px;
+        bottom: 3px;
+        left: 3px;
+        width: calc((100% - 6px) / 4);
+        border-radius: 9999px;
+        background-color: var(--surface0);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+        transition: transform 240ms var(--ease-out);
+        pointer-events: none;
+      }
+
+      .seg-btn {
+        position: relative;
+        z-index: 1;
+        padding: 5px 10px;
+        border: none;
+        background: transparent;
+        color: var(--subtext0);
+        font-size: 0.77rem;
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: 9999px;
+        transition: color 160ms ease;
+        white-space: nowrap;
+      }
+
+      .seg-btn[aria-pressed='true'] {
         color: var(--text);
-        font-size: 0.82rem;
+      }
+
+      /* Accent Dot Bar */
+      .accent-dock {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+
+      .accent-dot {
+        width: 15px;
+        height: 15px;
+        border-radius: 9999px;
+        border: 2px solid transparent;
+        cursor: pointer;
+        transition:
+          transform 160ms var(--ease-out),
+          box-shadow 160ms ease;
+      }
+
+      .accent-dot:hover {
+        transform: scale(1.18);
+      }
+
+      .accent-dot[aria-pressed='true'] {
+        box-shadow:
+          0 0 0 2px var(--mantle),
+          0 0 0 3.5px var(--text);
+        transform: scale(1.1);
+      }
+
+      .pill-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border-radius: 9999px;
+        border: 1px solid var(--hairline);
+        background-color: var(--base);
+        color: var(--subtext1);
+        font-size: 0.78rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          border-color 160ms ease,
+          color 160ms ease,
+          transform 140ms var(--ease-out);
+      }
+
+      .pill-toggle[aria-pressed='true'] {
+        border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+        color: var(--text);
+        background-color: color-mix(in srgb, var(--accent) 12%, var(--base));
+      }
+
+      .pill-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 9999px;
+        background-color: var(--overlay0);
+      }
+
+      .pill-toggle[aria-pressed='true'] .pill-dot {
+        background-color: var(--accent);
+      }
+
+      /* Elevated Browser Window Mockup */
+      .browser-stage {
+        border-radius: 18px;
+        background-color: var(--mantle);
+        border: 1px solid var(--hairline);
+        overflow: hidden;
+        box-shadow:
+          0 32px 72px rgba(0, 0, 0, 0.42),
+          inset 0 1px 0 color-mix(in srgb, var(--text) 7%, transparent);
+        transition: background-color 220ms var(--ease-out);
+      }
+
+      .browser-chrome {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 16px;
+        background-color: var(--crust);
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .traffic-lights {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .tl {
+        width: 11px;
+        height: 11px;
+        border-radius: 9999px;
+        opacity: 0.85;
+      }
+
+      .tl-red {
+        background-color: var(--red);
+      }
+      .tl-yellow {
+        background-color: var(--yellow);
+      }
+      .tl-green {
+        background-color: var(--green);
+      }
+
+      .address-pill {
+        flex: 1;
+        max-width: 380px;
+        text-align: center;
+        padding: 4px 14px;
+        border-radius: 8px;
+        background-color: var(--base);
+        border: 1px solid var(--hairline);
+        color: var(--subtext0);
+        font-size: 0.76rem;
+        font-family: 'Geist Mono', monospace;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .view-tabs {
+        display: inline-flex;
+        gap: 4px;
+        padding: 2px;
+        border-radius: 8px;
+        background-color: var(--base);
+        border: 1px solid var(--hairline);
+      }
+
+      .view-tab {
+        padding: 4px 10px;
+        border-radius: 6px;
+        border: none;
+        background: transparent;
+        color: var(--subtext0);
+        font-size: 0.75rem;
         font-weight: 600;
         cursor: pointer;
       }
 
-      .flavor-pill[aria-pressed='true'] {
-        border-color: var(--mauve);
-        color: var(--mauve);
+      .view-tab[aria-selected='true'] {
+        background-color: var(--surface0);
+        color: var(--text);
       }
 
-      .hero-card {
-        background-color: var(--base);
-        border: 1px solid var(--surface0);
-        border-radius: 14px;
-        overflow: hidden;
-        box-shadow: 0 18px 42px color-mix(in srgb, var(--crust) 55%, transparent);
-      }
-
-      .hero-card-bar {
+      /* Simulated LeetCode App Inside Stage */
+      .lc-navbar {
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        padding: 10px 14px;
-        background-color: var(--crust);
+        justify-content: space-between;
+        padding: 10px 18px;
+        background-color: var(--mantle);
         border-bottom: 1px solid var(--surface0);
-        font-size: 0.82rem;
+        font-size: 0.8rem;
       }
 
-      .diff-easy {
-        padding: 2px 8px;
-        border-radius: 9999px;
-        background-color: color-mix(in srgb, var(--teal) 18%, transparent);
-        color: var(--teal);
+      .lc-nav-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        color: var(--subtext1);
+        font-weight: 500;
+      }
+
+      .lc-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .lc-logo-mark {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        background-color: var(--peach);
+      }
+
+      html[data-brand-tint='true'] .lc-logo-mark {
+        background-color: var(--accent);
+      }
+
+      .lc-nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .lc-btn-run {
+        padding: 4px 11px;
+        border-radius: 6px;
+        background-color: var(--surface0);
+        color: var(--text);
         font-weight: 600;
         font-size: 0.76rem;
       }
 
-      pre.code {
-        padding: 16px;
-        font-family: 'JetBrains Mono', Consolas, ui-monospace, monospace;
-        font-size: 0.85rem;
-        line-height: 1.6;
-        overflow-x: auto;
+      .lc-btn-submit {
+        padding: 4px 11px;
+        border-radius: 6px;
+        background-color: color-mix(in srgb, var(--green) 16%, transparent);
+        color: var(--green);
+        font-weight: 600;
+        font-size: 0.76rem;
       }
 
-      .cm {
+      /* Split-Pane Workspace */
+      .lc-workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) 6px minmax(0, 1.05fr);
+        min-height: 360px;
+        background-color: var(--crust);
+      }
+
+      .lc-workspace[hidden],
+      .lc-problemset[hidden] {
+        display: none;
+      }
+
+      .lc-pane {
+        background-color: var(--base);
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .lc-splitter {
+        background-color: var(--crust);
+        position: relative;
+      }
+
+      .lc-splitter::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 2px;
+        width: 2px;
+        height: 32px;
+        transform: translateY(-50%);
+        border-radius: 9999px;
+        background-color: var(--surface1);
+      }
+
+      .lc-pane-tabs {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 12px;
+        height: 36px;
+        background-color: var(--mantle);
+        border-bottom: 1px solid var(--surface0);
+        font-size: 0.76rem;
+      }
+
+      .lc-tab-list {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        height: 100%;
+      }
+
+      .lc-tab {
+        display: inline-flex;
+        align-items: center;
+        padding: 0 10px;
+        height: 100%;
+        border: none;
+        background: transparent;
+        color: var(--subtext0);
+        font-size: 0.76rem;
+        font-weight: 500;
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+      }
+
+      .lc-tab[aria-selected='true'] {
+        color: var(--text);
+        border-bottom-color: var(--accent);
+      }
+
+      .lc-desc-body {
+        padding: 18px 20px;
+        font-size: 0.84rem;
+        line-height: 1.6;
+        color: var(--text);
+      }
+
+      .lc-title-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .lc-title-row h3 {
+        font-size: 1.05rem;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+      }
+
+      .lc-diff-pill {
+        padding: 2px 9px;
+        border-radius: 9999px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        background-color: color-mix(in srgb, var(--teal) 15%, transparent);
+        color: var(--teal);
+      }
+
+      html[data-diff='false'] .lc-diff-pill {
+        background-color: var(--surface0);
+        color: var(--subtext1);
+      }
+
+      .lc-example {
+        margin-top: 14px;
+        padding: 11px 14px;
+        border-radius: 8px;
+        background-color: var(--mantle);
+        border: 1px solid var(--surface0);
+        border-left: 3px solid var(--accent);
+        font-family: 'Geist Mono', monospace;
+        font-size: 0.76rem;
+        color: var(--subtext1);
+      }
+
+      .lc-example strong {
+        color: var(--text);
+      }
+
+      .monaco-mock {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 42px minmax(0, 1fr);
+        padding: 14px 0;
+        font-family: 'Geist Mono', monospace;
+        font-size: 0.79rem;
+        line-height: 1.65;
+        background-color: var(--base);
+        min-width: 0;
+      }
+
+      .monaco-gutter {
+        text-align: right;
+        padding-right: 12px;
+        color: var(--overlay0);
+        user-select: none;
+      }
+
+      .monaco-gutter .active-ln {
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .monaco-code {
+        min-width: 0;
+        padding-right: 16px;
+        overflow-x: auto;
+        white-space: pre;
+      }
+
+      .code-line {
+        display: block;
+        padding: 0 8px;
+      }
+
+      .code-line.active-line {
+        background-color: color-mix(in srgb, var(--text) 7%, transparent);
+      }
+
+      .cursor-caret {
+        display: inline-block;
+        width: 2px;
+        height: 1.05em;
+        vertical-align: text-bottom;
+        background-color: var(--rosewater);
+      }
+
+      .t-cm {
         color: var(--overlay2);
         font-style: italic;
       }
-      .kw {
+      .t-kw {
         color: var(--mauve);
       }
-      .fn {
+      .t-fn {
         color: var(--blue);
       }
-      .pr {
+      .t-pr {
         color: var(--maroon);
+        font-style: italic;
       }
-      .ty {
+      .t-ty {
         color: var(--yellow);
       }
-      .st {
+      .t-st {
         color: var(--green);
       }
-      .nm {
+      .t-nm {
         color: var(--peach);
       }
-      .op {
+      .t-op {
         color: var(--sky);
       }
-
-      section {
-        padding: 36px 0;
-        border-top: 1px solid var(--surface0);
+      .t-dl {
+        color: var(--overlay2);
       }
 
-      h2 {
-        font-size: 1.55rem;
-        letter-spacing: -0.02em;
-        margin-bottom: 16px;
-      }
-
-      h3 {
-        font-size: 1.08rem;
-        margin-bottom: 6px;
-      }
-
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-        gap: 16px;
-      }
-
-      .card {
+      /* Problemset Mock View */
+      .lc-problemset {
+        padding: 18px 22px;
         background-color: var(--base);
-        border: 1px solid var(--surface0);
-        border-radius: 12px;
-        padding: 18px;
+        min-height: 360px;
+        overflow-x: auto;
       }
 
-      .card p,
-      .faq-item p {
+      .ps-chips {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+
+      .ps-chip {
+        padding: 4px 12px;
+        border-radius: 9999px;
+        background-color: var(--surface0);
         color: var(--subtext1);
-        font-size: 0.94rem;
+        font-size: 0.76rem;
+        font-weight: 500;
       }
 
-      .showcase-wrap {
-        margin-top: 18px;
-        text-align: center;
+      .ps-chip.active {
+        background-color: var(--text);
+        color: var(--base);
+        font-weight: 600;
       }
 
-      .showcase-wrap img {
-        max-width: 100%;
-        height: auto;
-        border-radius: 14px;
-        border: 1px solid var(--surface0);
-      }
-
-      table {
+      .ps-table {
         width: 100%;
         border-collapse: collapse;
-        background-color: var(--base);
-        border: 1px solid var(--surface0);
-        border-radius: 12px;
-        overflow: hidden;
-        font-size: 0.93rem;
+        font-size: 0.82rem;
       }
 
-      th,
-      td {
-        padding: 12px 14px;
-        border-bottom: 1px solid var(--surface0);
+      .ps-table th,
+      .ps-table td {
+        padding: 10px 12px;
         text-align: left;
+        border-bottom: 1px solid var(--surface0);
       }
 
-      th {
-        background-color: var(--crust);
-        color: var(--text);
+      .ps-table th {
+        color: var(--subtext0);
+        font-weight: 600;
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .ps-table tr:nth-child(even) td {
+        background-color: color-mix(in srgb, var(--mantle) 65%, transparent);
+      }
+
+      .ps-solved {
+        color: var(--green);
         font-weight: 700;
       }
 
-      tr:last-child td {
-        border-bottom: none;
+      .ps-easy {
+        color: var(--teal);
+        font-weight: 600;
+      }
+      .ps-med {
+        color: var(--yellow);
+        font-weight: 600;
+      }
+      .ps-hard {
+        color: var(--red);
+        font-weight: 600;
       }
 
-      .steps-list {
-        padding-left: 20px;
+      html[data-diff='false'] .ps-easy,
+      html[data-diff='false'] .ps-med,
+      html[data-diff='false'] .ps-hard {
         color: var(--subtext1);
       }
 
-      .steps-list li {
+      @media (max-width: 780px) {
+        .lc-workspace {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .lc-splitter {
+          display: none;
+        }
+        .lc-pane:first-child {
+          border-bottom: 1px solid var(--surface0);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 0 16px;
+        }
+        .brand span {
+          font-size: 0.86rem;
+        }
+        .nav-cta {
+          padding: 5px 11px;
+          font-size: 0.75rem;
+          white-space: nowrap;
+        }
+        .hero {
+          padding: 40px 0 24px;
+        }
+        .hero h1 {
+          font-size: clamp(1.9rem, 8.2vw, 2.45rem);
+        }
+        .hero-kicker {
+          flex-wrap: wrap;
+          justify-content: center;
+          font-size: 0.74rem;
+        }
+        .control-group {
+          width: 100%;
+        }
+        .segmented {
+          width: 100%;
+        }
+        .seg-btn {
+          padding: 5px 6px;
+          font-size: 0.72rem;
+        }
+        .traffic-lights {
+          display: none;
+        }
+        .browser-chrome {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 8px;
+        }
+        .address-pill {
+          max-width: 100%;
+          min-width: 0;
+        }
+        .view-tabs {
+          align-self: center;
+        }
+        .lc-nav-left > span:nth-child(n + 3) {
+          display: none;
+        }
+        .lc-pane-tabs > span {
+          display: none;
+        }
+        .lc-desc-body {
+          padding: 14px;
+        }
+        .lc-example {
+          overflow-x: auto;
+        }
+        .bento-card {
+          padding: 20px;
+        }
+      }
+
+      /* Section Spacing & Editorial Headings */
+      .section {
+        padding: 64px 0;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .section-head {
+        max-width: 640px;
+        margin-bottom: 36px;
+      }
+
+      .section-eyebrow {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--accent);
         margin-bottom: 8px;
       }
 
-      code {
-        background-color: var(--surface0);
-        color: var(--peach);
-        padding: 1px 6px;
-        border-radius: 5px;
-        font-family: 'JetBrains Mono', Consolas, ui-monospace, monospace;
-        font-size: 0.88em;
+      .section-head h2 {
+        font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+        font-weight: 600;
+        letter-spacing: -0.032em;
+        line-height: 1.12;
+        margin-bottom: 10px;
       }
 
-      .faq-list {
+      .section-head p {
+        color: var(--subtext1);
+        font-size: 1rem;
+      }
+
+      /* Asymmetric Apple Bento Grid */
+      .bento-grid {
         display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .bento-card {
+        border-radius: 20px;
+        background-color: var(--mantle);
+        border: 1px solid var(--hairline);
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 22px;
+        box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 5%, transparent);
+        min-width: 0;
+      }
+
+      .span-7 {
+        grid-column: span 7;
+      }
+      .span-5 {
+        grid-column: span 5;
+      }
+
+      @media (max-width: 860px) {
+        .span-7,
+        .span-5 {
+          grid-column: span 12;
+        }
+      }
+
+      .bento-card h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        margin-bottom: 8px;
+      }
+
+      .bento-card p {
+        color: var(--subtext1);
+        font-size: 0.94rem;
+        line-height: 1.58;
+      }
+
+      .bento-media {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 14px;
+        border-radius: 14px;
+        background-color: var(--crust);
+        border: 1px solid var(--hairline);
+      }
+
+      .bento-media img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+      }
+
+      .pipeline-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .pipeline-step {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 11px 14px;
+        border-radius: 12px;
+        background-color: var(--base);
+        border: 1px solid var(--hairline);
+        font-size: 0.85rem;
+      }
+
+      .pipeline-tag {
+        font-family: 'Geist Mono', monospace;
+        font-size: 0.74rem;
+        color: var(--accent);
+      }
+
+      .token-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .token-pill {
+        padding: 5px 10px;
+        border-radius: 8px;
+        background-color: var(--base);
+        border: 1px solid var(--hairline);
+        font-family: 'Geist Mono', monospace;
+        font-size: 0.76rem;
+        color: var(--subtext1);
+      }
+
+      /* Comparison Table */
+      .table-shell {
+        border-radius: 18px;
+        background-color: var(--mantle);
+        border: 1px solid var(--hairline);
+        overflow-x: auto;
+        min-width: 0;
+      }
+
+      .compare-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+      }
+
+      .compare-table th,
+      .compare-table td {
+        padding: 16px 20px;
+        text-align: left;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .compare-table th {
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--subtext0);
+        background-color: color-mix(in srgb, var(--crust) 65%, transparent);
+      }
+
+      .compare-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      .yes-mark {
+        color: var(--green);
+        font-weight: 600;
+      }
+
+      /* Installation Grid */
+      .install-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      @media (max-width: 760px) {
+        .install-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .install-card {
+        border-radius: 18px;
+        background-color: var(--mantle);
+        border: 1px solid var(--hairline);
+        padding: 26px;
+      }
+
+      .install-card h3 {
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        margin-bottom: 14px;
+      }
+
+      .install-steps {
+        padding-left: 20px;
+        color: var(--subtext1);
+        font-size: 0.93rem;
+      }
+
+      .install-steps li {
+        margin-bottom: 10px;
+      }
+
+      .install-steps code {
+        padding: 2px 6px;
+        border-radius: 6px;
+        background-color: var(--base);
+        border: 1px solid var(--hairline);
+        color: var(--peach);
+        font-size: 0.84em;
+      }
+
+      /* FAQ Accordion */
+      .faq-stack {
+        border-radius: 18px;
+        background-color: var(--mantle);
+        border: 1px solid var(--hairline);
+        overflow: hidden;
+      }
+
+      details.faq-row {
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      details.faq-row:last-child {
+        border-bottom: none;
+      }
+
+      details.faq-row summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 18px 22px;
+        font-weight: 600;
+        font-size: 0.98rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      details.faq-row summary::-webkit-details-marker {
+        display: none;
+      }
+
+      details.faq-row summary::after {
+        content: '+';
+        font-size: 1.2rem;
+        font-weight: 400;
+        color: var(--subtext0);
+      }
+
+      details.faq-row[open] summary::after {
+        content: '−';
+        color: var(--accent);
+      }
+
+      details.faq-row .faq-answer {
+        padding: 0 22px 18px;
+        color: var(--subtext1);
+        font-size: 0.93rem;
+        line-height: 1.62;
+      }
+
+      /* Minimal Footer */
+      .site-footer {
+        border-top: 1px solid var(--hairline);
+        padding: 32px 0 48px;
+        font-size: 0.84rem;
+        color: var(--subtext0);
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
         gap: 14px;
       }
 
-      .faq-item {
-        background-color: var(--base);
-        border: 1px solid var(--surface0);
-        border-radius: 10px;
-        padding: 16px 18px;
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
       }
 
-      footer {
-        border-top: 1px solid var(--surface0);
-        padding: 28px 0 40px;
-        color: var(--subtext0);
-        font-size: 0.88rem;
-        display: flex;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 12px;
+      .footer-links a {
+        color: var(--subtext1);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
       }
     </style>
   </head>
   <body>
-    <header>
-      <div class="container nav">
+    <header class="site-header">
+      <div class="container nav-bar">
         <a class="brand" href="./">
-          <img src="assets/icon.svg" alt="Catppuccin for LeetCode icon" width="28" height="28" />
+          <img src="assets/icon.svg" alt="Catppuccin for LeetCode icon" width="24" height="24" />
           <span>Catppuccin for LeetCode</span>
         </a>
+
         <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#features">Features</a>
-          <a href="#comparison">vs Stylus</a>
+          <a href="#try-it">Try Live</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#compare">Compare</a>
           <a href="#install">Install</a>
           <a href="#faq">FAQ</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="https://github.com/a-abuzar/catppuccin-for-leetcode">GitHub</a>
         </nav>
+
+        <a
+          class="nav-cta"
+          href="https://github.com/a-abuzar/catppuccin-for-leetcode/releases/latest"
+        >
+          Download v1.0.1
+        </a>
       </div>
     </header>
 
-    <main class="container">
-      <section class="hero" style="border-top: none">
-        <div>
-          <span class="eyebrow">Standalone Chrome &amp; Firefox Extension</span>
-          <h1>Catppuccin theme extension for LeetCode</h1>
-          <p class="lead">
-            <strong>Catppuccin for LeetCode</strong> is a lightweight Manifest V3 browser extension
-            that brings Latte, Frappé, Macchiato, and Mocha with 14 accent colors to the entire
-            LeetCode UI and its Monaco code editor — <strong>no Stylus required</strong>.
+    <main>
+      <section class="hero container">
+        <div class="hero-kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span>Chrome · Edge · Brave · Arc · Firefox 128+ · No Stylus Required</span>
+        </div>
+
+        <h1>LeetCode, crafted in <span class="hero-highlight">soothing pastel.</span></h1>
+
+        <p class="hero-sub">
+          A standalone Manifest V3 browser extension that brings all four official Catppuccin
+          flavors, 14 accents, and native Monaco Editor theming to the entire LeetCode interface.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            class="btn btn-primary"
+            href="https://github.com/a-abuzar/catppuccin-for-leetcode/releases/latest"
+          >
+            Download v1.0.1 (.zip)
+          </a>
+          <a class="btn btn-ghost" href="#try-it">Try Interactive Demo ↓</a>
+          <a class="btn btn-ghost" href="https://github.com/a-abuzar/catppuccin-for-leetcode">
+            GitHub
+          </a>
+        </div>
+
+        <p class="hero-meta">
+          Shortcuts: <kbd>Alt+Shift+C</kbd> toggle · <kbd>Alt+Shift+F</kbd> cycle flavors · MIT
+          License
+        </p>
+      </section>
+
+      <!-- Front-and-center Interactive Try-It-Out Studio -->
+      <section id="try-it" class="playground-section container" aria-label="Interactive live demo">
+        <div class="playground-controls">
+          <div class="control-group">
+            <span class="control-label">Flavor</span>
+            <div class="segmented" role="group" aria-label="Choose Catppuccin flavor">
+              <div id="seg-indicator" class="seg-indicator" aria-hidden="true"></div>
+              <button
+                type="button"
+                class="seg-btn"
+                data-flavor-btn="latte"
+                data-index="0"
+                aria-pressed="false"
+              >
+                Latte
+              </button>
+              <button
+                type="button"
+                class="seg-btn"
+                data-flavor-btn="frappe"
+                data-index="1"
+                aria-pressed="false"
+              >
+                Frappé
+              </button>
+              <button
+                type="button"
+                class="seg-btn"
+                data-flavor-btn="macchiato"
+                data-index="2"
+                aria-pressed="false"
+              >
+                Macchiato
+              </button>
+              <button
+                type="button"
+                class="seg-btn"
+                data-flavor-btn="mocha"
+                data-index="3"
+                aria-pressed="true"
+              >
+                Mocha
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span id="accent-readout" class="control-label">Accent · Mauve</span>
+            <div
+              id="accent-dock"
+              class="accent-dock"
+              role="group"
+              aria-label="Choose accent color"
+            ></div>
+          </div>
+
+          <div class="control-group">
+            <button id="btn-diff-toggle" type="button" class="pill-toggle" aria-pressed="true">
+              <span class="pill-dot" aria-hidden="true"></span>
+              <span>Difficulty</span>
+            </button>
+            <button id="btn-brand-toggle" type="button" class="pill-toggle" aria-pressed="false">
+              <span class="pill-dot" aria-hidden="true"></span>
+              <span>Brand Tint</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="browser-stage">
+          <div class="browser-chrome">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl tl-red"></span>
+              <span class="tl tl-yellow"></span>
+              <span class="tl tl-green"></span>
+            </div>
+            <div id="demo-url" class="address-pill">leetcode.com/problems/two-sum/</div>
+            <div class="view-tabs" role="tablist" aria-label="Preview page view">
+              <button
+                type="button"
+                class="view-tab"
+                data-view="workspace"
+                role="tab"
+                aria-selected="true"
+              >
+                Workspace
+              </button>
+              <button
+                type="button"
+                class="view-tab"
+                data-view="problemset"
+                role="tab"
+                aria-selected="false"
+              >
+                Problemset
+              </button>
+            </div>
+          </div>
+
+          <div class="lc-navbar">
+            <div class="lc-nav-left">
+              <span class="lc-logo">
+                <span class="lc-logo-mark" aria-hidden="true"></span>
+                <span>LeetCode</span>
+              </span>
+              <span>Problems</span>
+              <span>Contest</span>
+              <span>Discuss</span>
+            </div>
+            <div class="lc-nav-actions">
+              <span class="lc-btn-run">Run</span>
+              <span class="lc-btn-submit">Submit</span>
+            </div>
+          </div>
+
+          <!-- Interactive Workspace View -->
+          <div id="view-workspace" class="lc-workspace">
+            <div class="lc-pane">
+              <div class="lc-pane-tabs">
+                <div class="lc-tab-list">
+                  <span class="lc-tab" aria-selected="true">Description</span>
+                  <span class="lc-tab" aria-selected="false">Editorial</span>
+                  <span class="lc-tab" aria-selected="false">Solutions</span>
+                </div>
+              </div>
+              <div class="lc-desc-body">
+                <div class="lc-title-row">
+                  <h3>1. Two Sum</h3>
+                  <span class="lc-diff-pill">Easy</span>
+                </div>
+                <p style="color: var(--subtext1)">
+                  Given an array of integers <code>nums</code> and an integer <code>target</code>,
+                  return indices of the two numbers such that they add up to <code>target</code>.
+                </p>
+                <div class="lc-example">
+                  <strong>Input:</strong> nums = [2,7,11,15], target = 9<br />
+                  <strong>Output:</strong> [0,1]<br />
+                  <strong>Explanation:</strong> nums[0] + nums[1] == 9
+                </div>
+              </div>
+            </div>
+
+            <div class="lc-splitter" aria-hidden="true"></div>
+
+            <div class="lc-pane">
+              <div class="lc-pane-tabs">
+                <div class="lc-tab-list" role="tablist" aria-label="Editor language">
+                  <button
+                    type="button"
+                    class="lc-tab"
+                    data-lang="python"
+                    role="tab"
+                    aria-selected="true"
+                  >
+                    Python3
+                  </button>
+                  <button
+                    type="button"
+                    class="lc-tab"
+                    data-lang="typescript"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    TypeScript
+                  </button>
+                  <button
+                    type="button"
+                    class="lc-tab"
+                    data-lang="cpp"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    C++
+                  </button>
+                </div>
+                <span
+                  style="
+                    color: var(--subtext0);
+                    font-family: 'Geist Mono', monospace;
+                    font-size: 0.7rem;
+                  "
+                  >Monaco · Native Theme</span
+                >
+              </div>
+              <div class="monaco-mock">
+                <div class="monaco-gutter" aria-hidden="true">
+                  <div>1</div>
+                  <div>2</div>
+                  <div>3</div>
+                  <div>4</div>
+                  <div class="active-ln">5</div>
+                  <div>6</div>
+                  <div>7</div>
+                  <div>8</div>
+                </div>
+                <div id="monaco-code-display" class="monaco-code"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Problemset View -->
+          <div id="view-problemset" class="lc-problemset" hidden>
+            <div class="ps-chips">
+              <span class="ps-chip active">All Topics</span>
+              <span class="ps-chip">Algorithms</span>
+              <span class="ps-chip">Database</span>
+              <span class="ps-chip">Concurrency</span>
+              <span class="ps-chip">Shell</span>
+            </div>
+            <table class="ps-table">
+              <thead>
+                <tr>
+                  <th>Status</th>
+                  <th>Title</th>
+                  <th>Acceptance</th>
+                  <th>Difficulty</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ps-solved">✓</td>
+                  <td>1. Two Sum</td>
+                  <td>58.3%</td>
+                  <td class="ps-easy">Easy</td>
+                </tr>
+                <tr>
+                  <td class="ps-solved">✓</td>
+                  <td>3. Longest Substring Without Repeating Characters</td>
+                  <td>40.3%</td>
+                  <td class="ps-med">Med.</td>
+                </tr>
+                <tr>
+                  <td style="color: var(--overlay0)">—</td>
+                  <td>4. Median of Two Sorted Arrays</td>
+                  <td>48.0%</td>
+                  <td class="ps-hard">Hard</td>
+                </tr>
+                <tr>
+                  <td class="ps-solved">✓</td>
+                  <td>42. Trapping Rain Water</td>
+                  <td>64.2%</td>
+                  <td class="ps-hard">Hard</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Apple-style Asymmetric Bento Showcase -->
+      <section id="architecture" class="section container">
+        <div class="section-head">
+          <span class="section-eyebrow">Built Like Craft Software</span>
+          <h2>Every surface, zero flash, native syntax.</h2>
+          <p>
+            Most LeetCode themes either break Monaco syntax highlighting or leave dialogs and
+            FlexLayout panes unstyled. Catppuccin for LeetCode engineers both layers together.
           </p>
-          <div class="cta-row">
-            <a
-              class="btn btn-primary"
-              href="https://github.com/a-abuzar/catppuccin-for-leetcode/releases/latest"
-            >
-              Download v1.0.1 (.zip)
-            </a>
-            <a class="btn btn-secondary" href="https://github.com/a-abuzar/catppuccin-for-leetcode">
-              View on GitHub
-            </a>
-          </div>
-          <div class="flavor-bar" role="group" aria-label="Interactive page flavor preview">
-            <span>Preview flavor:</span>
-            <button type="button" class="flavor-pill" data-set-flavor="latte" aria-pressed="false">
-              Latte
-            </button>
-            <button type="button" class="flavor-pill" data-set-flavor="frappe" aria-pressed="false">
-              Frappé
-            </button>
-            <button
-              type="button"
-              class="flavor-pill"
-              data-set-flavor="macchiato"
-              aria-pressed="false"
-            >
-              Macchiato
-            </button>
-            <button type="button" class="flavor-pill" data-set-flavor="mocha" aria-pressed="true">
-              Mocha
-            </button>
-          </div>
         </div>
 
-        <div class="hero-card" aria-label="Monaco editor Catppuccin preview">
-          <div class="hero-card-bar">
-            <span><strong>1. Two Sum</strong> · <span class="diff-easy">Easy</span></span>
-            <span style="color: var(--green); font-weight: 600">Submit</span>
-          </div>
-          <pre class="code"><code><span class="cm"># Native Monaco + full LeetCode UI</span>
-<span class="kw">def</span> <span class="fn">twoSum</span>(<span class="pr">nums</span>: <span class="ty">list</span>[<span class="ty">int</span>], <span class="pr">target</span>: <span class="ty">int</span>):
-    seen <span class="op">=</span> {}
-    <span class="kw">for</span> i, x <span class="kw">in</span> <span class="fn">enumerate</span>(<span class="pr">nums</span>):
-        need <span class="op">=</span> <span class="pr">target</span> <span class="op">-</span> x
-        <span class="kw">if</span> need <span class="kw">in</span> seen:
-            <span class="kw">return</span> [seen[need], i]
-        seen[x] <span class="op">=</span> i <span class="cm"># "done" 0</span></code></pre>
+        <div class="bento-grid">
+          <article class="bento-card span-7">
+            <div>
+              <h3>Popup Control Surface</h3>
+              <p>
+                Switch between all 4 Catppuccin flavors and 14 accent colors with an integrated live
+                preview. Changes broadcast instantaneously across every open LeetCode tab via
+                <code>chrome.storage.sync</code>, with optional Auto Light/Dark pairing.
+              </p>
+            </div>
+            <div class="bento-media">
+              <img
+                src="assets/popup-preview.png"
+                alt="Catppuccin for LeetCode extension popup UI showing flavor cards, 14 accent swatches, and live workspace preview"
+                width="260"
+              />
+            </div>
+          </article>
+
+          <article class="bento-card span-5">
+            <div>
+              <h3>Zero-FOUC Startup</h3>
+              <p>
+                Styles inject at <code>document_start</code> using a synchronous preference mirror
+                before first paint, then reconcile cleanly with extension storage.
+              </p>
+            </div>
+            <div class="pipeline-list">
+              <div class="pipeline-step">
+                <span>1. Synchronous Cache Read</span>
+                <span class="pipeline-tag">0ms paint</span>
+              </div>
+              <div class="pipeline-step">
+                <span>2. Root Token Activation</span>
+                <span class="pipeline-tag">data-ctp-*</span>
+              </div>
+              <div class="pipeline-step">
+                <span>3. Monaco MAIN Bridge</span>
+                <span class="pipeline-tag">defineTheme</span>
+              </div>
+              <div class="pipeline-step">
+                <span>4. Cross-Tab Sync</span>
+                <span class="pipeline-tag">storage.onChanged</span>
+              </div>
+            </div>
+            <p style="font-size: 0.82rem; color: var(--subtext0)">
+              Hydrates cached attributes before first paint and reconciles automatically across open
+              <code>leetcode.com</code> and <code>leetcode.cn</code> tabs.
+            </p>
+          </article>
+
+          <article class="bento-card span-5">
+            <div>
+              <h3>Complete Token Coverage</h3>
+              <p>
+                Generated deterministically from a single Catppuccin palette source across both
+                modern shadcn tokens and legacy LeetCode surfaces.
+              </p>
+            </div>
+            <div class="token-pills">
+              <span class="token-pill">--sd-background</span>
+              <span class="token-pill">--sd-border</span>
+              <span class="token-pill">--sd-accent</span>
+              <span class="token-pill">--layer-01</span>
+              <span class="token-pill">--fill-secondary</span>
+              <span class="token-pill">.flexlayout__layout</span>
+              <span class="token-pill">.monaco-editor</span>
+              <span class="token-pill">--difficulty-easy</span>
+            </div>
+            <div class="pipeline-list">
+              <div class="pipeline-step">
+                <span>Surface Hierarchy</span>
+                <span class="pipeline-tag">Crust → Mantle → Base</span>
+              </div>
+              <div class="pipeline-step">
+                <span>Contrast Guard</span>
+                <span class="pipeline-tag">WCAG AA / AAA</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card span-7">
+            <div>
+              <h3>Privacy-First Architecture</h3>
+              <p>
+                Requests only the browser <code>storage</code> permission for your theme settings.
+                Makes zero network requests, bundles zero remote fonts or analytics inside the
+                extension, and cleanly restores native LeetCode styles when toggled off.
+              </p>
+            </div>
+            <div class="bento-media">
+              <img
+                src="assets/flavors-showcase.svg"
+                alt="Catppuccin for LeetCode theme showcase displaying Latte, Frappé, Macchiato, and Mocha flavors"
+              />
+            </div>
+          </article>
         </div>
       </section>
 
-      <section id="features">
-        <h2>Why Developers Choose Catppuccin for LeetCode</h2>
-        <div class="grid">
-          <article class="card">
-            <h3>All 4 Flavors &amp; 14 Accents</h3>
-            <p>
-              Switch between Latte, Frappé, Macchiato, and Mocha paired with any of the 14 official
-              Catppuccin accent colors in one click.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Native Monaco Editor Theming</h3>
-            <p>
-              Registers true Catppuccin themes via <code>monaco.editor.defineTheme</code> in the
-              page context with <code>.mtk*</code> and <code>--vscode-*</code> CSS fallbacks.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Complete LeetCode Coverage</h3>
-            <p>
-              Covers modern <code>--sd-*</code> HSL design tokens, legacy <code>--layer-*</code>
-              surfaces, FlexLayout split panes, problem descriptions, discussions, and scrollbars.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Zero-FOUC &amp; Privacy-First</h3>
-            <p>
-              Applies at <code>document_start</code> with synchronous cache hydration. Requires only
-              the <code>storage</code> permission with zero external requests or tracking.
-            </p>
-          </article>
+      <!-- Comparison -->
+      <section id="compare" class="section container">
+        <div class="section-head">
+          <span class="section-eyebrow">Comparison</span>
+          <h2>Catppuccin for LeetCode vs. alternatives.</h2>
+          <p>
+            How a dedicated Manifest V3 extension compares to CSS userstyles and editor-only tools.
+          </p>
         </div>
 
-        <div
-          class="showcase-wrap"
-          style="display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center"
-        >
-          <img
-            src="assets/flavors-showcase.svg"
-            alt="Catppuccin for LeetCode theme showcase displaying Latte, Frappé, Macchiato, and Mocha flavors"
-          />
-          <img
-            src="assets/popup-preview.png"
-            alt="Catppuccin for LeetCode browser extension popup UI in Mocha with Mauve accent"
-            style="max-height: 440px; width: auto"
-          />
+        <div class="table-shell">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Catppuccin for LeetCode</th>
+                <th>Stylus + CSS Userstyle</th>
+                <th>Editor-Only Extensions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Standalone installation</strong></td>
+                <td class="yes-mark">Yes (no Stylus required)</td>
+                <td>Requires Stylus + external CSS</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <td><strong>Full LeetCode UI coverage</strong></td>
+                <td class="yes-mark">Yes (<code>--sd-*</code>, layers, FlexLayout)</td>
+                <td>Varies by userstyle maintenance</td>
+                <td>No (code editor only)</td>
+              </tr>
+              <tr>
+                <td><strong>Native Monaco Editor API</strong></td>
+                <td class="yes-mark">Yes (<code>defineTheme</code> + <code>.mtk*</code>)</td>
+                <td>CSS overrides only</td>
+                <td>Usually Monaco only</td>
+              </tr>
+              <tr>
+                <td><strong>All 4 flavors &amp; 14 accents</strong></td>
+                <td class="yes-mark">Yes, live-switched in popup</td>
+                <td>Depends on userstyle settings</td>
+                <td>Varies</td>
+              </tr>
+              <tr>
+                <td><strong>Zero-FOUC startup</strong></td>
+                <td class="yes-mark">Yes (<code>document_start</code> cache)</td>
+                <td>Often flashes on initial paint</td>
+                <td>Depends on timing</td>
+              </tr>
+              <tr>
+                <td><strong>Auto Light / Dark pairing</strong></td>
+                <td class="yes-mark">Yes (follows LeetCode or OS)</td>
+                <td>Limited</td>
+                <td>Rare</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
-      <section id="comparison">
-        <h2>Catppuccin for LeetCode vs. Stylus Userstyles &amp; Editor-Only Extensions</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Capability</th>
-              <th>Catppuccin for LeetCode</th>
-              <th>Stylus + Userstyle</th>
-              <th>Editor-Only Extensions</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Standalone install</strong></td>
-              <td>Yes (no Stylus required)</td>
-              <td>Requires Stylus + external CSS</td>
-              <td>Yes</td>
-            </tr>
-            <tr>
-              <td><strong>Full LeetCode UI coverage</strong></td>
-              <td>Yes (<code>--sd-*</code>, layers, FlexLayout)</td>
-              <td>Varies by userstyle maintenance</td>
-              <td>No (code editor only)</td>
-            </tr>
-            <tr>
-              <td><strong>Native Monaco Editor API</strong></td>
-              <td>Yes (<code>defineTheme</code> + fallback)</td>
-              <td>CSS overrides only</td>
-              <td>Usually Monaco only</td>
-            </tr>
-            <tr>
-              <td><strong>All 4 flavors + 14 accents</strong></td>
-              <td>Yes, live-switched in popup</td>
-              <td>Depends on userstyle author</td>
-              <td>Varies</td>
-            </tr>
-            <tr>
-              <td><strong>Zero-FOUC startup</strong></td>
-              <td>Yes (<code>document_start</code> cache)</td>
-              <td>Often flashes on initial paint</td>
-              <td>Depends on injection timing</td>
-            </tr>
-            <tr>
-              <td><strong>Auto Light / Dark pairing</strong></td>
-              <td>Yes (follows LeetCode or OS)</td>
-              <td>Limited</td>
-              <td>Rare</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
+      <!-- Install -->
+      <section id="install" class="section container">
+        <div class="section-head">
+          <span class="section-eyebrow">Get Started</span>
+          <h2>Install in under a minute.</h2>
+          <p>
+            Prebuilt Manifest V3 archives are published on GitHub Releases for Chrome and Firefox.
+          </p>
+        </div>
 
-      <section id="install">
-        <h2>Installation Guide</h2>
-        <div class="grid">
-          <article class="card">
+        <div class="install-grid">
+          <article class="install-card">
             <h3>Chrome, Edge, Brave &amp; Arc</h3>
-            <ol class="steps-list">
+            <ol class="install-steps">
               <li>
                 Download <code>catppuccin-for-leetcode-v1.0.1-chrome.zip</code> from
                 <a href="https://github.com/a-abuzar/catppuccin-for-leetcode/releases/latest"
                   >GitHub Releases</a
                 >
-                and extract it.
+                and extract the archive.
               </li>
               <li>
                 Open <code>chrome://extensions</code> and enable <strong>Developer mode</strong>.
               </li>
               <li>Click <strong>Load unpacked</strong> and select the extracted folder.</li>
-              <li>Visit <code>leetcode.com</code> or <code>leetcode.cn</code>.</li>
+              <li>
+                Open <code>leetcode.com</code> or <code>leetcode.cn</code> and click the Catppuccin
+                icon in your toolbar.
+              </li>
             </ol>
           </article>
-          <article class="card">
+
+          <article class="install-card">
             <h3>Mozilla Firefox (128+)</h3>
-            <ol class="steps-list">
+            <ol class="install-steps">
               <li>
                 Download <code>catppuccin-for-leetcode-v1.0.1-firefox.zip</code> from
                 <a href="https://github.com/a-abuzar/catppuccin-for-leetcode/releases/latest"
@@ -781,70 +2001,229 @@
               <li>
                 Click <strong>Load Temporary Add-on…</strong> and select the <code>.zip</code> file.
               </li>
+              <li>
+                Use <kbd>Alt+Shift+C</kbd> to toggle or <kbd>Alt+Shift+F</kbd> to cycle flavors.
+              </li>
             </ol>
           </article>
         </div>
       </section>
 
-      <section id="faq">
-        <h2>Frequently Asked Questions</h2>
-        <div class="faq-list">
-          <article class="faq-item">
-            <h3>Does it require Stylus?</h3>
-            <p>
-              No. Catppuccin for LeetCode is a self-contained Manifest V3 browser extension, so no
-              userstyle manager is needed.
-            </p>
-          </article>
-          <article class="faq-item">
-            <h3>What if Dark Reader is enabled on LeetCode?</h3>
-            <p>
-              Disable Dark Reader (or similar global dark-mode extensions) for
-              <code>leetcode.com</code> and <code>leetcode.cn</code> so its color inversion does not
-              clash with Catppuccin.
-            </p>
-          </article>
-          <article class="faq-item">
-            <h3>Are keyboard shortcuts supported?</h3>
-            <p>
-              Yes. Press <code>Alt+Shift+C</code> to toggle the theme on or off, and
-              <code>Alt+Shift+F</code> to cycle through Latte, Frappé, Macchiato, and Mocha.
-            </p>
-          </article>
-          <article class="faq-item">
-            <h3>How do I report a broken selector after a LeetCode update?</h3>
-            <p>
+      <!-- FAQ -->
+      <section id="faq" class="section container">
+        <div class="section-head">
+          <span class="section-eyebrow">Questions &amp; Troubleshooting</span>
+          <h2>Frequently asked questions.</h2>
+        </div>
+
+        <div class="faq-stack">
+          <details class="faq-row" open>
+            <summary>Does Catppuccin for LeetCode require Stylus?</summary>
+            <div class="faq-answer">
+              No. It is a self-contained Manifest V3 browser extension, so you do not need Stylus or
+              any separate userstyle manager.
+            </div>
+          </details>
+          <details class="faq-row">
+            <summary>Does it theme both the LeetCode UI and the Monaco code editor?</summary>
+            <div class="faq-answer">
+              Yes. It styles LeetCode's full page interface and registers native Catppuccin themes
+              via <code>monaco.editor.defineTheme</code> in the page context, backed by
+              <code>.mtk*</code> and <code>--vscode-*</code> CSS fallbacks.
+            </div>
+          </details>
+          <details class="faq-row">
+            <summary>What should I do if Dark Reader is also enabled on LeetCode?</summary>
+            <div class="faq-answer">
+              Disable Dark Reader (or other global dark-mode extensions) for
+              <code>leetcode.com</code> and <code>leetcode.cn</code> so color inversion does not
+              conflict with Catppuccin.
+            </div>
+          </details>
+          <details class="faq-row">
+            <summary>Which browsers and domains are supported?</summary>
+            <div class="faq-answer">
+              Chrome, Edge, Brave, Arc, and Firefox 128+ across both <code>leetcode.com</code> and
+              <code>leetcode.cn</code>.
+            </div>
+          </details>
+          <details class="faq-row">
+            <summary>How can I report a visual issue after a LeetCode frontend update?</summary>
+            <div class="faq-answer">
               Open a
               <a href="https://github.com/a-abuzar/catppuccin-for-leetcode/issues/new/choose"
                 >GitHub Issue</a
               >
-              with your browser version and the LeetCode page URL.
-            </p>
-          </article>
+              with your browser version, active flavor, and the LeetCode page URL.
+            </div>
+          </details>
         </div>
       </section>
     </main>
 
-    <footer class="container">
-      <span>Catppuccin for LeetCode · MIT License · Updated December 23, 2026</span>
-      <span>
-        <a href="llms.txt">llms.txt</a> · <a href="privacy.html">Privacy Policy</a> ·
-        <a href="https://github.com/a-abuzar/catppuccin-for-leetcode">GitHub Repository</a>
-      </span>
+    <footer class="site-footer container">
+      <div class="footer-inner">
+        <span>Catppuccin for LeetCode · MIT License · Updated December 23, 2026</span>
+        <div class="footer-links">
+          <a href="llms.txt">llms.txt</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="https://github.com/a-abuzar/catppuccin-for-leetcode/releases/latest">Releases</a>
+          <a href="https://github.com/a-abuzar/catppuccin-for-leetcode">GitHub</a>
+        </div>
+      </div>
     </footer>
 
     <script>
-      const root = document.documentElement;
-      const buttons = document.querySelectorAll('[data-set-flavor]');
-      buttons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const flavor = btn.getAttribute('data-set-flavor') || 'mocha';
-          root.setAttribute('data-flavor', flavor);
-          buttons.forEach((other) => {
-            other.setAttribute('aria-pressed', String(other === btn));
+      (function () {
+        const ACCENTS = [
+          ['rosewater', 'Rosewater'],
+          ['flamingo', 'Flamingo'],
+          ['pink', 'Pink'],
+          ['mauve', 'Mauve'],
+          ['red', 'Red'],
+          ['maroon', 'Maroon'],
+          ['peach', 'Peach'],
+          ['yellow', 'Yellow'],
+          ['green', 'Green'],
+          ['teal', 'Teal'],
+          ['sky', 'Sky'],
+          ['sapphire', 'Sapphire'],
+          ['blue', 'Blue'],
+          ['lavender', 'Lavender'],
+        ];
+
+        const SNIPPETS = {
+          python: [
+            '<span class="t-cm"># Native Monaco + full LeetCode UI</span>',
+            '<span class="t-kw">class</span> <span class="t-ty">Solution</span><span class="t-dl">:</span>',
+            '  <span class="t-kw">def</span> <span class="t-fn">twoSum</span><span class="t-dl">(</span><span class="t-pr">self</span><span class="t-dl">,</span> <span class="t-pr">nums</span><span class="t-dl">:</span> <span class="t-ty">list</span><span class="t-dl">[</span><span class="t-ty">int</span><span class="t-dl">],</span> <span class="t-pr">target</span><span class="t-dl">:</span> <span class="t-ty">int</span><span class="t-dl">):</span>',
+            '    seen <span class="t-op">=</span> <span class="t-dl">{}</span>',
+            '    <span class="t-kw">for</span> i<span class="t-dl">,</span> x <span class="t-kw">in</span> <span class="t-fn">enumerate</span><span class="t-dl">(</span><span class="t-pr">nums</span><span class="t-dl">):</span><span class="cursor-caret"></span>',
+            '      <span class="t-kw">if</span> <span class="t-dl">(</span>need <span class="t-op">:=</span> <span class="t-pr">target</span> <span class="t-op">-</span> x<span class="t-dl">)</span> <span class="t-kw">in</span> seen<span class="t-dl">:</span>',
+            '        <span class="t-kw">return</span> <span class="t-dl">[</span>seen<span class="t-dl">[</span>need<span class="t-dl">],</span> i<span class="t-dl">]</span>',
+            '      seen<span class="t-dl">[</span>x<span class="t-dl">]</span> <span class="t-op">=</span> i <span class="t-cm"># "done" 0</span>',
+          ],
+          typescript: [
+            '<span class="t-cm">// Native Monaco + full LeetCode UI</span>',
+            '<span class="t-kw">function</span> <span class="t-fn">twoSum</span><span class="t-dl">(</span><span class="t-pr">nums</span><span class="t-dl">:</span> <span class="t-ty">number</span><span class="t-dl">[],</span> <span class="t-pr">target</span><span class="t-dl">:</span> <span class="t-ty">number</span><span class="t-dl">):</span> <span class="t-ty">number</span><span class="t-dl">[] {</span>',
+            '  <span class="t-kw">const</span> seen <span class="t-op">=</span> <span class="t-kw">new</span> <span class="t-ty">Map</span><span class="t-dl">&lt;</span><span class="t-ty">number</span><span class="t-dl">,</span> <span class="t-ty">number</span><span class="t-dl">&gt;();</span>',
+            '  <span class="t-kw">for</span> <span class="t-dl">(</span><span class="t-kw">let</span> i <span class="t-op">=</span> <span class="t-nm">0</span><span class="t-dl">;</span> i <span class="t-op">&lt;</span> <span class="t-pr">nums</span>.length<span class="t-dl">;</span> i<span class="t-op">++</span><span class="t-dl">) {</span>',
+            '    <span class="t-kw">const</span> need <span class="t-op">=</span> <span class="t-pr">target</span> <span class="t-op">-</span> <span class="t-pr">nums</span><span class="t-dl">[</span>i<span class="t-dl">];</span><span class="cursor-caret"></span>',
+            '    <span class="t-kw">if</span> <span class="t-dl">(</span>seen.<span class="t-fn">has</span><span class="t-dl">(</span>need<span class="t-dl">))</span> <span class="t-kw">return</span> <span class="t-dl">[</span>seen.<span class="t-fn">get</span><span class="t-dl">(</span>need<span class="t-dl">)!,</span> i<span class="t-dl">];</span>',
+            '    seen.<span class="t-fn">set</span><span class="t-dl">(</span><span class="t-pr">nums</span><span class="t-dl">[</span>i<span class="t-dl">],</span> i<span class="t-dl">);</span>',
+            '  <span class="t-dl">}</span> <span class="t-kw">return</span> <span class="t-dl">[]; }</span>',
+          ],
+          cpp: [
+            '<span class="t-cm">// Native Monaco + full LeetCode UI</span>',
+            '<span class="t-kw">class</span> <span class="t-ty">Solution</span> <span class="t-dl">{</span> <span class="t-kw">public</span><span class="t-dl">:</span>',
+            '  <span class="t-ty">vector</span><span class="t-dl">&lt;</span><span class="t-ty">int</span><span class="t-dl">&gt;</span> <span class="t-fn">twoSum</span><span class="t-dl">(</span><span class="t-ty">vector</span><span class="t-dl">&lt;</span><span class="t-ty">int</span><span class="t-dl">&gt;&amp;</span> <span class="t-pr">nums</span><span class="t-dl">,</span> <span class="t-ty">int</span> <span class="t-pr">target</span><span class="t-dl">) {</span>',
+            '    <span class="t-ty">unordered_map</span><span class="t-dl">&lt;</span><span class="t-ty">int</span><span class="t-dl">,</span> <span class="t-ty">int</span><span class="t-dl">&gt;</span> seen<span class="t-dl">;</span>',
+            '    <span class="t-kw">for</span> <span class="t-dl">(</span><span class="t-ty">int</span> i <span class="t-op">=</span> <span class="t-nm">0</span><span class="t-dl">;</span> i <span class="t-op">&lt;</span> <span class="t-pr">nums</span>.<span class="t-fn">size</span><span class="t-dl">();</span> <span class="t-op">++</span>i<span class="t-dl">) {</span><span class="cursor-caret"></span>',
+            '      <span class="t-kw">if</span> <span class="t-dl">(</span>seen.<span class="t-fn">count</span><span class="t-dl">(</span><span class="t-pr">target</span> <span class="t-op">-</span> <span class="t-pr">nums</span><span class="t-dl">[</span>i<span class="t-dl">]))</span>',
+            '        <span class="t-kw">return</span> <span class="t-dl">{</span>seen<span class="t-dl">[</span><span class="t-pr">target</span> <span class="t-op">-</span> <span class="t-pr">nums</span><span class="t-dl">[</span>i<span class="t-dl">]],</span> i<span class="t-dl">};</span>',
+            '      seen<span class="t-dl">[</span><span class="t-pr">nums</span><span class="t-dl">[</span>i<span class="t-dl">]]</span> <span class="t-op">=</span> i<span class="t-dl">; }</span> <span class="t-kw">return</span> <span class="t-dl">{}; } };</span>',
+          ],
+        };
+
+        const root = document.documentElement;
+        const segIndicator = document.getElementById('seg-indicator');
+        const flavorButtons = document.querySelectorAll('[data-flavor-btn]');
+        const accentDock = document.getElementById('accent-dock');
+        const accentReadout = document.getElementById('accent-readout');
+        const diffToggle = document.getElementById('btn-diff-toggle');
+        const brandToggle = document.getElementById('btn-brand-toggle');
+        const viewTabs = document.querySelectorAll('[data-view]');
+        const viewWorkspace = document.getElementById('view-workspace');
+        const viewProblemset = document.getElementById('view-problemset');
+        const demoUrl = document.getElementById('demo-url');
+        const langTabs = document.querySelectorAll('[data-lang]');
+        const codeDisplay = document.getElementById('monaco-code-display');
+
+        function renderCode(lang) {
+          const lines = SNIPPETS[lang] || SNIPPETS.python;
+          codeDisplay.innerHTML = lines
+            .map(
+              (line, i) => `<span class="code-line${i === 4 ? ' active-line' : ''}">${line}</span>`,
+            )
+            .join('');
+        }
+
+        function setAccent(id, label) {
+          root.setAttribute('data-accent', id);
+          root.style.setProperty('--accent', `var(--${id})`);
+          accentReadout.textContent = `Accent · ${label}`;
+          accentDock.querySelectorAll('.accent-dot').forEach((dot) => {
+            dot.setAttribute('aria-pressed', String(dot.getAttribute('data-accent-btn') === id));
+          });
+        }
+
+        ACCENTS.forEach(([id, label]) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'accent-dot';
+          btn.setAttribute('data-accent-btn', id);
+          btn.setAttribute('aria-label', label);
+          btn.setAttribute('aria-pressed', String(id === 'mauve'));
+          btn.title = label;
+          btn.style.backgroundColor = `var(--${id})`;
+          btn.addEventListener('click', () => setAccent(id, label));
+          accentDock.appendChild(btn);
+        });
+
+        flavorButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const flavor = btn.getAttribute('data-flavor-btn') || 'mocha';
+            const idx = Number(btn.getAttribute('data-index') || 3);
+            root.setAttribute('data-flavor', flavor);
+            segIndicator.style.transform = `translateX(${idx * 100}%)`;
+            flavorButtons.forEach((other) => {
+              other.setAttribute('aria-pressed', String(other === btn));
+            });
           });
         });
-      });
+
+        // Initialize sliding pill position on Mocha (index 3)
+        segIndicator.style.transform = 'translateX(300%)';
+
+        diffToggle.addEventListener('click', () => {
+          const next = diffToggle.getAttribute('aria-pressed') !== 'true';
+          diffToggle.setAttribute('aria-pressed', String(next));
+          root.setAttribute('data-diff', String(next));
+        });
+
+        brandToggle.addEventListener('click', () => {
+          const next = brandToggle.getAttribute('aria-pressed') !== 'true';
+          brandToggle.setAttribute('aria-pressed', String(next));
+          root.setAttribute('data-brand-tint', String(next));
+        });
+
+        viewTabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const view = tab.getAttribute('data-view');
+            const isWorkspace = view === 'workspace';
+            viewWorkspace.hidden = !isWorkspace;
+            viewProblemset.hidden = isWorkspace;
+            demoUrl.textContent = isWorkspace
+              ? 'leetcode.com/problems/two-sum/'
+              : 'leetcode.com/problemset/';
+            viewTabs.forEach((other) => {
+              other.setAttribute('aria-selected', String(other === tab));
+            });
+          });
+        });
+
+        langTabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const lang = tab.getAttribute('data-lang') || 'python';
+            renderCode(lang);
+            langTabs.forEach((other) => {
+              other.setAttribute('aria-selected', String(other === tab));
+            });
+          });
+        });
+
+        renderCode('python');
+      })();
     </script>
   </body>
 </html>
