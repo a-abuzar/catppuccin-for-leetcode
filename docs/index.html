@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en" data-flavor="mocha">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catppuccin for LeetCode — Catppuccin Theme Extension for Chrome &amp; Firefox</title>
+    <meta
+      name="description"
+      content="Standalone Catppuccin theme browser extension for LeetCode (Chrome, Edge, Brave, Arc, and Firefox). Applies Latte, Frappé, Macchiato, and Mocha with 14 accents across the entire LeetCode UI and native Monaco Editor — no Stylus required."
+    />
+    <meta
+      name="keywords"
+      content="catppuccin for leetcode, leetcode catppuccin extension, catppuccin leetcode theme, leetcode dark theme extension, catppuccin mocha leetcode, monaco editor theme leetcode"
+    />
+    <link rel="canonical" href="https://a-abuzar.github.io/catppuccin-for-leetcode/" />
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://a-abuzar.github.io/catppuccin-for-leetcode/" />
+    <meta
+      property="og:title"
+      content="Catppuccin for LeetCode — Browser Extension for Chrome &amp; Firefox"
+    />
+    <meta
+      property="og:description"
+      content="Theme the entire LeetCode UI and Monaco code editor with Latte, Frappé, Macchiato, and Mocha + 14 accents. Zero-FOUC, privacy-first, no Stylus needed."
+    />
+    <meta
+      property="og:image"
+      content="https://a-abuzar.github.io/catppuccin-for-leetcode/assets/social-preview.png"
+    />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Catppuccin for LeetCode — Catppuccin Theme Extension" />
+    <meta
+      name="twitter:description"
+      content="Standalone Chrome &amp; Firefox MV3 extension bringing all 4 official Catppuccin flavors and 14 accents to LeetCode &amp; Monaco Editor."
+    />
+    <meta
+      name="twitter:image"
+      content="https://a-abuzar.github.io/catppuccin-for-leetcode/assets/social-preview.png"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Catppuccin for LeetCode",
+        "alternateName": ["Catppuccin LeetCode Extension", "catppuccin-for-leetcode"],
+        "description": "A standalone Manifest V3 browser extension that applies the official Catppuccin color palettes (Latte, Frappé, Macchiato, Mocha) and 14 accent colors across the entire LeetCode web interface and its Monaco code editor, with zero Stylus dependency.",
+        "url": "https://a-abuzar.github.io/catppuccin-for-leetcode/",
+        "downloadUrl": "https://github.com/a-abuzar/catppuccin-for-leetcode/releases/latest",
+        "codeRepository": "https://github.com/a-abuzar/catppuccin-for-leetcode",
+        "softwareVersion": "1.0.1",
+        "datePublished": "2026-12-18",
+        "dateModified": "2026-12-23",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome, Edge, Brave, Arc, Firefox",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Abuzar A",
+          "url": "https://github.com/a-abuzar"
+        }
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Catppuccin for LeetCode require Stylus or a userstyle manager?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Catppuccin for LeetCode is a standalone Manifest V3 browser extension for Chromium browsers and Firefox 128+, so you do not need Stylus or any external userstyle manager."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it theme both the LeetCode UI and the Monaco code editor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Unlike editor-only extensions, it themes the complete LeetCode interface (problem descriptions, problemset tables, flexlayout panels, submissions, and scrollbars) and registers native Catppuccin themes inside the Monaco Editor via monaco.editor.defineTheme with CSS token fallbacks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Catppuccin flavors and accents are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All 4 official Catppuccin flavors (Latte, Frappé, Macchiato, and Mocha) and all 14 official accent colors (Rosewater through Lavender) are included, along with optional automatic Light/Dark flavor pairing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which browsers and LeetCode domains are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It supports Chrome, Edge, Brave, Arc, and Firefox 128+ on both leetcode.com and leetcode.cn."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Catppuccin for LeetCode collect any personal data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It requests only the browser storage permission, makes zero external network requests, loads no remote scripts or fonts, and collects zero telemetry or user data."
+            }
+          }
+        ]
+      }
+    </script>
+
+    <style>
+      :root {
+        --crust: #11111b;
+        --mantle: #181825;
+        --base: #1e1e2e;
+        --surface0: #313244;
+        --surface1: #45475a;
+        --surface2: #585b70;
+        --overlay2: #9399b2;
+        --subtext0: #a6adc8;
+        --subtext1: #bac2de;
+        --text: #cdd6f4;
+        --mauve: #cba6f7;
+        --blue: #89b4fa;
+        --teal: #94e2d5;
+        --green: #a6e3a1;
+        --yellow: #f9e2af;
+        --peach: #fab387;
+        --red: #f38ba8;
+        --maroon: #eba0ac;
+        --sky: #89dceb;
+        --accent-fg: #11111b;
+      }
+
+      html[data-flavor='latte'] {
+        --crust: #dce0e8;
+        --mantle: #e6e9ef;
+        --base: #eff1f5;
+        --surface0: #ccd0da;
+        --surface1: #bcc0cc;
+        --surface2: #acb0be;
+        --overlay2: #7c7f93;
+        --subtext0: #6c6f85;
+        --subtext1: #5c5f77;
+        --text: #4c4f69;
+        --mauve: #8839ef;
+        --blue: #1e66f5;
+        --teal: #179299;
+        --green: #40a02b;
+        --yellow: #df8e1d;
+        --peach: #fe640b;
+        --red: #d20f39;
+        --maroon: #e64553;
+        --sky: #04a5e5;
+        --accent-fg: #eff1f5;
+      }
+
+      html[data-flavor='frappe'] {
+        --crust: #232634;
+        --mantle: #292c3c;
+        --base: #303446;
+        --surface0: #414559;
+        --surface1: #51576d;
+        --surface2: #626880;
+        --overlay2: #949cbb;
+        --subtext0: #a5adce;
+        --subtext1: #b5bfe2;
+        --text: #c6d0f5;
+        --mauve: #ca9ee6;
+        --blue: #8caaee;
+        --teal: #81c8be;
+        --green: #a6d189;
+        --yellow: #e5c890;
+        --peach: #ef9f76;
+        --red: #e78284;
+        --maroon: #ea999c;
+        --sky: #99d1db;
+        --accent-fg: #232634;
+      }
+
+      html[data-flavor='macchiato'] {
+        --crust: #181926;
+        --mantle: #1e2030;
+        --base: #24273a;
+        --surface0: #363a4f;
+        --surface1: #494d64;
+        --surface2: #5b6078;
+        --overlay2: #939ab7;
+        --subtext0: #a5adcb;
+        --subtext1: #b8c0e0;
+        --text: #cad3f5;
+        --mauve: #c6a0f6;
+        --blue: #8aadf4;
+        --teal: #8bd5ca;
+        --green: #a6da95;
+        --yellow: #eed49f;
+        --peach: #f5a97f;
+        --red: #ed8796;
+        --maroon: #ee99a0;
+        --sky: #91d7e3;
+        --accent-fg: #181926;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: var(--mantle);
+        color: var(--text);
+        font-family:
+          'Segoe UI Variable',
+          'Segoe UI',
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        line-height: 1.65;
+        transition:
+          background-color 180ms ease,
+          color 180ms ease;
+      }
+
+      a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      header {
+        border-bottom: 1px solid var(--surface0);
+        background-color: var(--crust);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 0;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--text);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 0.92rem;
+      }
+
+      .nav-links a {
+        color: var(--subtext1);
+      }
+
+      .nav-links a:hover {
+        color: var(--mauve);
+        text-decoration: none;
+      }
+
+      .hero {
+        padding: 56px 0 40px;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 36px;
+        align-items: center;
+      }
+
+      @media (max-width: 820px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .eyebrow {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 9999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        background-color: color-mix(in srgb, var(--mauve) 16%, transparent);
+        color: var(--mauve);
+        border: 1px solid color-mix(in srgb, var(--mauve) 38%, transparent);
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 4vw, 2.85rem);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        margin-bottom: 16px;
+      }
+
+      .lead {
+        font-size: 1.05rem;
+        color: var(--subtext1);
+        margin-bottom: 24px;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 9px;
+        font-weight: 600;
+        font-size: 0.94rem;
+        border: 1px solid var(--surface1);
+        transition:
+          transform 120ms ease,
+          background-color 140ms ease;
+      }
+
+      .btn:hover {
+        text-decoration: none;
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background-color: var(--mauve);
+        color: var(--accent-fg);
+        border-color: var(--mauve);
+      }
+
+      .btn-secondary {
+        background-color: var(--base);
+        color: var(--text);
+      }
+
+      .flavor-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 0.85rem;
+        color: var(--subtext0);
+      }
+
+      .flavor-pill {
+        padding: 4px 11px;
+        border-radius: 9999px;
+        border: 1px solid var(--surface1);
+        background-color: var(--base);
+        color: var(--text);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .flavor-pill[aria-pressed='true'] {
+        border-color: var(--mauve);
+        color: var(--mauve);
+      }
+
+      .hero-card {
+        background-color: var(--base);
+        border: 1px solid var(--surface0);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 18px 42px color-mix(in srgb, var(--crust) 55%, transparent);
+      }
+
+      .hero-card-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 14px;
+        background-color: var(--crust);
+        border-bottom: 1px solid var(--surface0);
+        font-size: 0.82rem;
+      }
+
+      .diff-easy {
+        padding: 2px 8px;
+        border-radius: 9999px;
+        background-color: color-mix(in srgb, var(--teal) 18%, transparent);
+        color: var(--teal);
+        font-weight: 600;
+        font-size: 0.76rem;
+      }
+
+      pre.code {
+        padding: 16px;
+        font-family: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+        font-size: 0.85rem;
+        line-height: 1.6;
+        overflow-x: auto;
+      }
+
+      .cm {
+        color: var(--overlay2);
+        font-style: italic;
+      }
+      .kw {
+        color: var(--mauve);
+      }
+      .fn {
+        color: var(--blue);
+      }
+      .pr {
+        color: var(--maroon);
+      }
+      .ty {
+        color: var(--yellow);
+      }
+      .st {
+        color: var(--green);
+      }
+      .nm {
+        color: var(--peach);
+      }
+      .op {
+        color: var(--sky);
+      }
+
+      section {
+        padding: 36px 0;
+        border-top: 1px solid var(--surface0);
+      }
+
+      h2 {
+        font-size: 1.55rem;
+        letter-spacing: -0.02em;
+        margin-bottom: 16px;
+      }
+
+      h3 {
+        font-size: 1.08rem;
+        margin-bottom: 6px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        background-color: var(--base);
+        border: 1px solid var(--surface0);
+        border-radius: 12px;
+        padding: 18px;
+      }
+
+      .card p,
+      .faq-item p {
+        color: var(--subtext1);
+        font-size: 0.94rem;
+      }
+
+      .showcase-wrap {
+        margin-top: 18px;
+        text-align: center;
+      }
+
+      .showcase-wrap img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 14px;
+        border: 1px solid var(--surface0);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: var(--base);
+        border: 1px solid var(--surface0);
+        border-radius: 12px;
+        overflow: hidden;
+        font-size: 0.93rem;
+      }
+
+      th,
+      td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--surface0);
+        text-align: left;
+      }
+
+      th {
+        background-color: var(--crust);
+        color: var(--text);
+        font-weight: 700;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .steps-list {
+        padding-left: 20px;
+        color: var(--subtext1);
+      }
+
+      .steps-list li {
+        margin-bottom: 8px;
+      }
+
+      code {
+        background-color: var(--surface0);
+        color: var(--peach);
+        padding: 1px 6px;
+        border-radius: 5px;
+        font-family: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+        font-size: 0.88em;
+      }
+
+      .faq-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .faq-item {
+        background-color: var(--base);
+        border: 1px solid var(--surface0);
+        border-radius: 10px;
+        padding: 16px 18px;
+      }
+
+      footer {
+        border-top: 1px solid var(--surface0);
+        padding: 28px 0 40px;
+        color: var(--subtext0);
+        font-size: 0.88rem;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a class="brand" href="./">
+          <img src="assets/icon.svg" alt="Catppuccin for LeetCode icon" width="28" height="28" />
+          <span>Catppuccin for LeetCode</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#features">Features</a>
+          <a href="#comparison">vs Stylus</a>
+          <a href="#install">Install</a>
+          <a href="#faq">FAQ</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="https://github.com/a-abuzar/catppuccin-for-leetcode">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero" style="border-top: none">
+        <div>
+          <span class="eyebrow">Standalone Chrome &amp; Firefox Extension</span>
+          <h1>Catppuccin theme extension for LeetCode</h1>
+          <p class="lead">
+            <strong>Catppuccin for LeetCode</strong> is a lightweight Manifest V3 browser extension
+            that brings Latte, Frappé, Macchiato, and Mocha with 14 accent colors to the entire
+            LeetCode UI and its Monaco code editor — <strong>no Stylus required</strong>.
+          </p>
+          <div class="cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/a-abuzar/catppuccin-for-leetcode/releases/latest"
+            >
+              Download v1.0.1 (.zip)
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/a-abuzar/catppuccin-for-leetcode">
+              View on GitHub
+            </a>
+          </div>
+          <div class="flavor-bar" role="group" aria-label="Interactive page flavor preview">
+            <span>Preview flavor:</span>
+            <button type="button" class="flavor-pill" data-set-flavor="latte" aria-pressed="false">
+              Latte
+            </button>
+            <button type="button" class="flavor-pill" data-set-flavor="frappe" aria-pressed="false">
+              Frappé
+            </button>
+            <button
+              type="button"
+              class="flavor-pill"
+              data-set-flavor="macchiato"
+              aria-pressed="false"
+            >
+              Macchiato
+            </button>
+            <button type="button" class="flavor-pill" data-set-flavor="mocha" aria-pressed="true">
+              Mocha
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Monaco editor Catppuccin preview">
+          <div class="hero-card-bar">
+            <span><strong>1. Two Sum</strong> · <span class="diff-easy">Easy</span></span>
+            <span style="color: var(--green); font-weight: 600">Submit</span>
+          </div>
+          <pre class="code"><code><span class="cm"># Native Monaco + full LeetCode UI</span>
+<span class="kw">def</span> <span class="fn">twoSum</span>(<span class="pr">nums</span>: <span class="ty">list</span>[<span class="ty">int</span>], <span class="pr">target</span>: <span class="ty">int</span>):
+    seen <span class="op">=</span> {}
+    <span class="kw">for</span> i, x <span class="kw">in</span> <span class="fn">enumerate</span>(<span class="pr">nums</span>):
+        need <span class="op">=</span> <span class="pr">target</span> <span class="op">-</span> x
+        <span class="kw">if</span> need <span class="kw">in</span> seen:
+            <span class="kw">return</span> [seen[need], i]
+        seen[x] <span class="op">=</span> i <span class="cm"># "done" 0</span></code></pre>
+        </div>
+      </section>
+
+      <section id="features">
+        <h2>Why Developers Choose Catppuccin for LeetCode</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>All 4 Flavors &amp; 14 Accents</h3>
+            <p>
+              Switch between Latte, Frappé, Macchiato, and Mocha paired with any of the 14 official
+              Catppuccin accent colors in one click.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Native Monaco Editor Theming</h3>
+            <p>
+              Registers true Catppuccin themes via <code>monaco.editor.defineTheme</code> in the
+              page context with <code>.mtk*</code> and <code>--vscode-*</code> CSS fallbacks.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Complete LeetCode Coverage</h3>
+            <p>
+              Covers modern <code>--sd-*</code> HSL design tokens, legacy <code>--layer-*</code>
+              surfaces, FlexLayout split panes, problem descriptions, discussions, and scrollbars.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Zero-FOUC &amp; Privacy-First</h3>
+            <p>
+              Applies at <code>document_start</code> with synchronous cache hydration. Requires only
+              the <code>storage</code> permission with zero external requests or tracking.
+            </p>
+          </article>
+        </div>
+
+        <div
+          class="showcase-wrap"
+          style="display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center"
+        >
+          <img
+            src="assets/flavors-showcase.svg"
+            alt="Catppuccin for LeetCode theme showcase displaying Latte, Frappé, Macchiato, and Mocha flavors"
+          />
+          <img
+            src="assets/popup-preview.png"
+            alt="Catppuccin for LeetCode browser extension popup UI in Mocha with Mauve accent"
+            style="max-height: 440px; width: auto"
+          />
+        </div>
+      </section>
+
+      <section id="comparison">
+        <h2>Catppuccin for LeetCode vs. Stylus Userstyles &amp; Editor-Only Extensions</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Catppuccin for LeetCode</th>
+              <th>Stylus + Userstyle</th>
+              <th>Editor-Only Extensions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Standalone install</strong></td>
+              <td>Yes (no Stylus required)</td>
+              <td>Requires Stylus + external CSS</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td><strong>Full LeetCode UI coverage</strong></td>
+              <td>Yes (<code>--sd-*</code>, layers, FlexLayout)</td>
+              <td>Varies by userstyle maintenance</td>
+              <td>No (code editor only)</td>
+            </tr>
+            <tr>
+              <td><strong>Native Monaco Editor API</strong></td>
+              <td>Yes (<code>defineTheme</code> + fallback)</td>
+              <td>CSS overrides only</td>
+              <td>Usually Monaco only</td>
+            </tr>
+            <tr>
+              <td><strong>All 4 flavors + 14 accents</strong></td>
+              <td>Yes, live-switched in popup</td>
+              <td>Depends on userstyle author</td>
+              <td>Varies</td>
+            </tr>
+            <tr>
+              <td><strong>Zero-FOUC startup</strong></td>
+              <td>Yes (<code>document_start</code> cache)</td>
+              <td>Often flashes on initial paint</td>
+              <td>Depends on injection timing</td>
+            </tr>
+            <tr>
+              <td><strong>Auto Light / Dark pairing</strong></td>
+              <td>Yes (follows LeetCode or OS)</td>
+              <td>Limited</td>
+              <td>Rare</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="install">
+        <h2>Installation Guide</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Chrome, Edge, Brave &amp; Arc</h3>
+            <ol class="steps-list">
+              <li>
+                Download <code>catppuccin-for-leetcode-v1.0.1-chrome.zip</code> from
+                <a href="https://github.com/a-abuzar/catppuccin-for-leetcode/releases/latest"
+                  >GitHub Releases</a
+                >
+                and extract it.
+              </li>
+              <li>
+                Open <code>chrome://extensions</code> and enable <strong>Developer mode</strong>.
+              </li>
+              <li>Click <strong>Load unpacked</strong> and select the extracted folder.</li>
+              <li>Visit <code>leetcode.com</code> or <code>leetcode.cn</code>.</li>
+            </ol>
+          </article>
+          <article class="card">
+            <h3>Mozilla Firefox (128+)</h3>
+            <ol class="steps-list">
+              <li>
+                Download <code>catppuccin-for-leetcode-v1.0.1-firefox.zip</code> from
+                <a href="https://github.com/a-abuzar/catppuccin-for-leetcode/releases/latest"
+                  >GitHub Releases</a
+                >.
+              </li>
+              <li>Open <code>about:debugging#/runtime/this-firefox</code>.</li>
+              <li>
+                Click <strong>Load Temporary Add-on…</strong> and select the <code>.zip</code> file.
+              </li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>Does it require Stylus?</h3>
+            <p>
+              No. Catppuccin for LeetCode is a self-contained Manifest V3 browser extension, so no
+              userstyle manager is needed.
+            </p>
+          </article>
+          <article class="faq-item">
+            <h3>What if Dark Reader is enabled on LeetCode?</h3>
+            <p>
+              Disable Dark Reader (or similar global dark-mode extensions) for
+              <code>leetcode.com</code> and <code>leetcode.cn</code> so its color inversion does not
+              clash with Catppuccin.
+            </p>
+          </article>
+          <article class="faq-item">
+            <h3>Are keyboard shortcuts supported?</h3>
+            <p>
+              Yes. Press <code>Alt+Shift+C</code> to toggle the theme on or off, and
+              <code>Alt+Shift+F</code> to cycle through Latte, Frappé, Macchiato, and Mocha.
+            </p>
+          </article>
+          <article class="faq-item">
+            <h3>How do I report a broken selector after a LeetCode update?</h3>
+            <p>
+              Open a
+              <a href="https://github.com/a-abuzar/catppuccin-for-leetcode/issues/new/choose"
+                >GitHub Issue</a
+              >
+              with your browser version and the LeetCode page URL.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container">
+      <span>Catppuccin for LeetCode · MIT License · Updated December 23, 2026</span>
+      <span>
+        <a href="llms.txt">llms.txt</a> · <a href="privacy.html">Privacy Policy</a> ·
+        <a href="https://github.com/a-abuzar/catppuccin-for-leetcode">GitHub Repository</a>
+      </span>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      const buttons = document.querySelectorAll('[data-set-flavor]');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const flavor = btn.getAttribute('data-set-flavor') || 'mocha';
+          root.setAttribute('data-flavor', flavor);
+          buttons.forEach((other) => {
+            other.setAttribute('aria-pressed', String(other === btn));
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

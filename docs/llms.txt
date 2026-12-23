@@ -1,0 +1,25 @@
+# Catppuccin for LeetCode
+
+> Standalone Manifest V3 browser extension for Chrome, Edge, Brave, Arc, and Firefox that themes the entire LeetCode interface and its Monaco code editor with all 4 official Catppuccin flavors and 14 accent colors — no Stylus required.
+
+## Core Facts
+
+- **Type**: Standalone browser extension (Manifest V3), not a Stylus userstyle
+- **Supported Browsers**: Chrome, Edge, Brave, Arc, Firefox 128+
+- **Supported Sites**: `https://leetcode.com/*`, `https://leetcode.cn/*`
+- **Catppuccin Flavors**: Latte (Light), Frappé (Dark), Macchiato (Dark), Mocha (Dark)
+- **Accent Colors**: All 14 official accents (Rosewater, Flamingo, Pink, Mauve, Red, Maroon, Peach, Yellow, Green, Teal, Sky, Sapphire, Blue, Lavender)
+- **Monaco Editor**: Native `monaco.editor.defineTheme` / `setTheme` integration in `MAIN` world + `.mtk*` / `--vscode-*` CSS fallbacks
+- **Startup Behavior**: `document_start` injection with synchronous local preference cache for zero flash of unstyled content (FOUC)
+- **Privacy**: Requests only `storage` permission; zero telemetry, remote scripts, or external network requests
+- **Shortcuts**: `Alt+Shift+C` (toggle theme), `Alt+Shift+F` (cycle flavor)
+- **License**: MIT
+- **Latest Version**: v1.0.1
+
+## Key Links
+
+- [Documentation & Landing Page](https://a-abuzar.github.io/catppuccin-for-leetcode/)
+- [GitHub Repository](https://github.com/a-abuzar/catppuccin-for-leetcode)
+- [Latest Release Downloads (.zip)](https://github.com/a-abuzar/catppuccin-for-leetcode/releases/latest)
+- [Privacy Policy](https://a-abuzar.github.io/catppuccin-for-leetcode/privacy.html)
+- [Changelog](https://github.com/a-abuzar/catppuccin-for-leetcode/blob/main/CHANGELOG.md)
