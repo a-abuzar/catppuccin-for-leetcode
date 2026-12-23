@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Catppuccin for LeetCode",
   "short_name": "Catppuccin LC",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Soothing pastel Catppuccin theme for LeetCode with Latte, Frappé, Macchiato & Mocha flavors, 14 accents, and Monaco Editor support.",
   "permissions": ["storage"],
   "icons": {

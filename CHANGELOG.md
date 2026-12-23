@@ -5,6 +5,13 @@ All notable changes to **Catppuccin for LeetCode** will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-23
+
+### Fixed
+
+- Removed the global `:focus-visible { outline-color: var(--ctp-accent) !important; }` rule that unintentionally turned Tailwind `.outline-none` (`outline: 2px solid transparent`) into a solid purple box around focused inputs such as LeetCode's Search modal.
+- Softened `--sd-ring` from the primary accent color to Catppuccin `overlay1` for calmer keyboard focus rings while applying `accent-color: var(--ctp-accent)` to native controls.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added

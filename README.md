@@ -51,8 +51,8 @@
 ### Option 1: Install from Packaged Deliverable (`.zip`)
 
 1. Download the latest release archive from [GitHub Releases](https://github.com/a-abuzar/catppuccin-for-leetcode/releases) (or run `npm run package` locally):
-   - **Chrome / Edge / Brave / Arc**: `catppuccin-for-leetcode-v1.0.0-chrome.zip` (extract to a folder, then load via `chrome://extensions` → **Load unpacked**).
-   - **Firefox (128+)**: `catppuccin-for-leetcode-v1.0.0-firefox.zip` (load via `about:debugging` → **This Firefox** → **Load Temporary Add-on**, or submit to AMO).
+   - **Chrome / Edge / Brave / Arc**: `catppuccin-for-leetcode-v1.0.1-chrome.zip` (extract to a folder, then load via `chrome://extensions` → **Load unpacked**).
+   - **Firefox (128+)**: `catppuccin-for-leetcode-v1.0.1-firefox.zip` (load via `about:debugging` → **This Firefox** → **Load Temporary Add-on**, or submit to AMO).
 
 ### Option 2: Load Unpacked for Local Use (Chrome / Chromium)
 
